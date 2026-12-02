@@ -198,6 +198,11 @@ export function DailyGameSheet({
               </dl>
               <Histogram stats={stats} yourMs={finished.gaveUp ? null : finished.ms} />
               <p className="game-note">{tr('Results so far today; they keep updating until midnight (China time).', '以上为今日目前的数据，北京时间午夜前会持续更新。')}</p>
+              <p className="game-note">
+                {session.statsScope === 'everyone'
+                  ? tr('Compared with every DigitalMate player, on HarmonyOS, Android and the web.', '与所有 DigitalMate 玩家比较，包括鸿蒙、安卓和网页。')
+                  : tr('Compared with players on this server only.', '仅与本服务器上的玩家比较。')}
+              </p>
             </section>
           ) : session.mode === 'shared' ? (
             <p className="game-note">{tr('You’re one of the first today. Check back later to see how others did.', '你是今天最早完成的玩家之一，稍后再来看看其他人的成绩。')}</p>

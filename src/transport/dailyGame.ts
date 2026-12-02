@@ -39,6 +39,14 @@ export interface DailyGameSession {
   finished: LocalDay | null;
   standing: PlayerStanding | null;
   stats: DailyStats | null;
+  /** Whose results `stats` covers: every DigitalMate player, or only this server's; null offline. */
+  statsScope: StatsScope | null;
+}
+
+export type StatsScope = 'everyone' | 'this-server';
+
+function scopeOf(value: unknown): StatsScope {
+  return value === 'everyone' ? 'everyone' : 'this-server';
 }
 
 export type SubmitOutcome =
@@ -141,7 +149,8 @@ export class DailyGameClient {
       nextPuzzleAt: nextLocalPuzzleAt(date),
       finished: day && (day.ms !== null || day.gaveUp) ? day : null,
       standing: null,
-      stats: null
+      stats: null,
+      statsScope: null
     };
   }
 
@@ -158,6 +167,7 @@ export class DailyGameClient {
         nextPuzzleAt: number;
         you: { startedAt: number | null; result: { ms: number | null; gaveUp: boolean } | null; standing: PlayerStanding | null };
         stats: DailyStats | null;
+        statsScope?: StatsScope;
       }>(`/api/daily-game/today?player=${encodeURIComponent(this.state.playerId)}`);
       if (!view?.puzzle?.id || !Array.isArray(view.puzzle.numbers)) throw new Error('Unexpected daily game payload');
       const date = view.puzzle.date;
@@ -176,7 +186,8 @@ export class DailyGameClient {
         nextPuzzleAt: view.nextPuzzleAt,
         finished,
         standing: view.you.standing,
-        stats: view.stats
+        stats: view.stats,
+        statsScope: view.stats ? scopeOf(view.statsScope) : null
       };
     } catch {
       return this.localSession();
@@ -217,7 +228,7 @@ export class DailyGameClient {
 
     if (session.mode === 'shared') {
       try {
-        const view = await this.call<{ result: { ms: number | null; gaveUp: boolean }; standing: PlayerStanding; stats: DailyStats }>(
+        const view = await this.call<{ result: { ms: number | null; gaveUp: boolean }; standing: PlayerStanding; stats: DailyStats; statsScope?: StatsScope }>(
           '/api/daily-game/result',
           {
             method: 'POST',
@@ -227,7 +238,7 @@ export class DailyGameClient {
         const finished: LocalDay = { startedAt, ms: view.result.ms, gaveUp: view.result.gaveUp, shared: true };
         this.state.days[date] = finished;
         this.save();
-        return { ok: true, session: { ...session, finished, standing: view.standing, stats: view.stats } };
+        return { ok: true, session: { ...session, finished, standing: view.standing, stats: view.stats, statsScope: scopeOf(view.statsScope) } };
       } catch (error) {
         const problem = (error as { problem?: AnswerProblem }).problem;
         if (problem) return { ok: false, problem };
@@ -243,7 +254,7 @@ export class DailyGameClient {
     };
     this.state.days[date] = finished;
     this.save();
-    return { ok: true, session: { ...session, mode: 'local', finished, standing: null, stats: null } };
+    return { ok: true, session: { ...session, mode: 'local', finished, standing: null, stats: null, statsScope: null } };
   }
 }
 

@@ -14,6 +14,7 @@ import {
 } from '../src/domain/dailyGame';
 import type { AnswerProblem, DailyPuzzle, DailyStats, PlayerStanding } from '../src/domain/dailyGame';
 import { isSameOrigin, readAllowedOrigins } from './orbit';
+import { SharedDailyGame, clientAddress, loadNetworkSalt, networkKey, networkOf, tallyFromEnv } from './dailyGameTally';
 
 /**
  * Game of the day server.
@@ -29,6 +30,12 @@ const PLAYER_ID = /^[A-Za-z0-9_-]{16,64}$/;
 export const RETENTION_DAYS = 90;
 /** A day stops accepting new players past this count, protecting the disk from a flood of ids. */
 export const MAX_PLAYERS_PER_DAY = 200_000;
+/**
+ * New players one network may add per day. Anonymous ids are free to make, so this keeps one
+ * address from flooding everyone's statistics. Mobile carriers share addresses (CGNAT), so the
+ * default is generous; DAILY_GAME_MAX_NEW_PLAYERS_PER_NETWORK changes it, 0 turns it off.
+ */
+export const MAX_NEW_PLAYERS_PER_NETWORK = 50;
 
 export interface StoredResult {
   /** Server-measured solve time, or null when the player gave up. */
@@ -36,6 +43,8 @@ export interface StoredResult {
   gaveUp: boolean;
   /** Server time the result was accepted. */
   at: number;
+  /** The shared tally has taken this result (see dailyGameTally.ts). */
+  tallied?: boolean;
 }
 
 export interface DayRecord {
@@ -44,6 +53,8 @@ export interface DayRecord {
   /** Server time each player first opened the puzzle. */
   starts: Record<string, number>;
   results: Record<string, StoredResult>;
+  /** New players per network key today. Keys are salted hashes, never addresses; dropped after the day. */
+  networks?: Record<string, number>;
 }
 
 export interface DailyGameStore {
@@ -122,6 +133,7 @@ export type DailyGameErrorCode =
   | 'not_started'
   | 'expired'
   | 'day_full'
+  | 'rate_limited'
   | 'wrong_answer';
 
 export class DailyGameError extends Error {
@@ -157,6 +169,10 @@ export interface ResultView {
   stats: DailyStats;
 }
 
+function dayBefore(date: string): string {
+  return new Date(Date.parse(`${date}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+}
+
 function dayAfter(date: string): string {
   return new Date(Date.parse(`${date}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
 }
@@ -165,16 +181,26 @@ function dayStartMs(date: string): number {
   return Date.parse(`${date}T00:00:00+08:00`);
 }
 
+export interface DailyGameLimits {
+  maxPlayersPerDay: number;
+  retentionDays: number;
+  /** 0 means no per-network limit. */
+  maxNewPlayersPerNetwork?: number;
+}
+
+const DEFAULT_LIMITS: DailyGameLimits = {
+  maxPlayersPerDay: MAX_PLAYERS_PER_DAY,
+  retentionDays: RETENTION_DAYS,
+  maxNewPlayersPerNetwork: MAX_NEW_PLAYERS_PER_NETWORK
+};
+
 export class DailyGameService {
   private lastPrunedFor = '';
 
   constructor(
     private readonly store: DailyGameStore,
     private readonly now: () => number = Date.now,
-    private readonly limits: { maxPlayersPerDay: number; retentionDays: number } = {
-      maxPlayersPerDay: MAX_PLAYERS_PER_DAY,
-      retentionDays: RETENTION_DAYS
-    }
+    private readonly limits: DailyGameLimits = DEFAULT_LIMITS
   ) {}
 
   private today(): string {
@@ -185,6 +211,13 @@ export class DailyGameService {
         .toISOString()
         .slice(0, 10);
       this.store.pruneBefore(cutoff);
+      // Network counts are only needed while their day can still gain players.
+      const old = dayBefore(dayBefore(date));
+      const stale = this.store.read(old);
+      if (stale?.networks) {
+        delete stale.networks;
+        this.store.write(old, stale);
+      }
     }
     return date;
   }
@@ -252,7 +285,7 @@ export class DailyGameService {
   }
 
   /** Records the first time a player opens the puzzle. Later calls keep the first time. */
-  start(playerId: unknown, puzzleId: unknown): { startedAt: number; serverTime: number } {
+  start(playerId: unknown, puzzleId: unknown, network?: string): { startedAt: number; serverTime: number } {
     const id = DailyGameService.player(playerId);
     const date = this.playableDate(puzzleId);
     if (date !== this.today()) throw new DailyGameError('unknown_puzzle', 404, 'Start today’s puzzle instead');
@@ -262,9 +295,27 @@ export class DailyGameService {
     if (Object.keys(record.starts).length >= this.limits.maxPlayersPerDay) {
       throw new DailyGameError('day_full', 503, 'Today’s game has reached its player limit');
     }
+    const perNetwork = this.limits.maxNewPlayersPerNetwork ?? 0;
+    if (network && perNetwork > 0) {
+      const networks = (record.networks ??= {});
+      if ((networks[network] ?? 0) >= perNetwork) {
+        throw new DailyGameError('rate_limited', 429, 'Too many new players from this network today');
+      }
+      networks[network] = (networks[network] ?? 0) + 1;
+    }
     record.starts[id] = this.now();
     this.store.write(date, record);
     return { startedAt: record.starts[id], serverTime: this.now() };
+  }
+
+  /** Remembers that the shared tally has taken this player's result, so it is not reported twice. */
+  markTallied(playerId: string, puzzleId: string): void {
+    const date = dateOfPuzzleId(puzzleId);
+    const record = date ? this.store.read(date) : null;
+    const result = record?.results[playerId];
+    if (!date || !record || !result || result.tallied) return;
+    record.results[playerId] = { ...result, tallied: true };
+    this.store.write(date, record);
   }
 
   /**
@@ -344,7 +395,17 @@ function applyCors(request: IncomingMessage, response: ServerResponse, allowed: 
 
 export const DAILY_GAME_PREFIX = '/api/daily-game/';
 
-export function createDailyGameHandler(service: DailyGameService, allowedOrigins: () => string[] = readAllowedOrigins) {
+export interface DailyGameHandlerOptions {
+  /** The new-player cap's key for a request on a puzzle day; undefined leaves the request uncapped. */
+  networkFor?: (request: IncomingMessage, date: string) => string | undefined;
+}
+
+export function createDailyGameHandler(
+  game: DailyGameService | SharedDailyGame,
+  allowedOrigins: () => string[] = readAllowedOrigins,
+  options: DailyGameHandlerOptions = {}
+) {
+  const shared = game instanceof SharedDailyGame ? game : new SharedDailyGame(game, null);
   return async function handleDailyGameRequest(request: IncomingMessage, response: ServerResponse): Promise<void> {
     const url = new URL(request.url ?? '/', 'http://localhost');
     if (!url.pathname.startsWith(DAILY_GAME_PREFIX)) return;
@@ -364,17 +425,19 @@ export function createDailyGameHandler(service: DailyGameService, allowedOrigins
       }
       if (route === 'today' && request.method === 'GET') {
         const player = url.searchParams.get('player');
-        sendJson(response, 200, service.todayView(player ?? undefined));
+        sendJson(response, 200, await shared.todayView(player ?? undefined));
         return;
       }
       if (route === 'start' && request.method === 'POST') {
         const body = await readJson(request);
-        sendJson(response, 200, service.start(body.playerId, body.puzzleId));
+        const date = dateOfPuzzleId(body.puzzleId);
+        const network = date ? options.networkFor?.(request, date) : undefined;
+        sendJson(response, 200, shared.service.start(body.playerId, body.puzzleId, network));
         return;
       }
       if (route === 'result' && request.method === 'POST') {
         const body = await readJson(request);
-        sendJson(response, 200, service.submit(body.playerId, body.puzzleId, body));
+        sendJson(response, 200, await shared.submit(body.playerId, body.puzzleId, body));
         return;
       }
       sendJson(response, 404, { error: 'Unknown daily game route', code: 'not_found' });
@@ -394,11 +457,38 @@ export function dailyGameDataDir(env: NodeJS.ProcessEnv = process.env): string {
   return resolve(env.DAILY_GAME_DATA_DIR?.trim() || join(process.cwd(), '.data', 'daily-game'));
 }
 
+/** DAILY_GAME_MAX_NEW_PLAYERS_PER_NETWORK, default MAX_NEW_PLAYERS_PER_NETWORK; 0 turns the cap off. */
+export function newPlayersPerNetwork(env: NodeJS.ProcessEnv = process.env): number {
+  const raw = env.DAILY_GAME_MAX_NEW_PLAYERS_PER_NETWORK?.trim();
+  if (!raw) return MAX_NEW_PLAYERS_PER_NETWORK;
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value < 0) throw new Error('DAILY_GAME_MAX_NEW_PLAYERS_PER_NETWORK must be a whole number');
+  return value;
+}
+
+/** The handler a deployment runs, configured from the environment (see services/bridge/README.md). */
+export function createConfiguredDailyGameHandler(env: NodeJS.ProcessEnv = process.env) {
+  const directory = dailyGameDataDir(env);
+  const service = new DailyGameService(new FileDailyGameStore(directory), Date.now, {
+    ...DEFAULT_LIMITS,
+    maxNewPlayersPerNetwork: newPlayersPerNetwork(env)
+  });
+  const salt = loadNetworkSalt(directory);
+  const trustProxy = env.DAILY_GAME_TRUST_PROXY?.trim() === '1';
+  return createDailyGameHandler(new SharedDailyGame(service, tallyFromEnv(env)), readAllowedOrigins, {
+    networkFor: (request, date) => {
+      const address = clientAddress(request, trustProxy);
+      const network = address ? networkOf(address) : null;
+      return network ? networkKey(network, date, salt) : undefined;
+    }
+  });
+}
+
 let sharedHandler: ReturnType<typeof createDailyGameHandler> | null = null;
 
-/** The process-wide handler over the file store, created on first use. */
+/** The process-wide handler, created on first use. */
 export function handleDailyGameRequest(request: IncomingMessage, response: ServerResponse): Promise<void> {
-  sharedHandler ??= createDailyGameHandler(new DailyGameService(new FileDailyGameStore(dailyGameDataDir())));
+  sharedHandler ??= createConfiguredDailyGameHandler();
   return sharedHandler(request, response);
 }
 
