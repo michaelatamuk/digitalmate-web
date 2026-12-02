@@ -114,6 +114,8 @@ export default function App() {
   const [sheet, setSheet] = useState<SheetName>(null);
   const [taskFocus, setTaskFocus] = useState<string | null>(null);
   const [detail, setDetail] = useState<FeedCard | null>(null);
+  /** The detail view was opened from "Learn this", so it starts with the lesson open. */
+  const [detailLesson, setDetailLesson] = useState(false);
   const [detailItem, setDetailItem] = useState<ItemDetail | null>(null);
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [toast, setToast] = useState('');
@@ -1241,6 +1243,14 @@ export default function App() {
                 showToast(saved.includes(id) ? tr('Removed from saved.', '已取消收藏。') : tr('Saved locally.', '已收藏到本地。'));
               }}
               onOpen={card => {
+                setDetailLesson(false);
+                setDetail(card);
+                setReadCards(previous =>
+                  previous.includes(card.id) ? previous : [...previous, card.id]
+                );
+              }}
+              onLearn={card => {
+                setDetailLesson(true);
                 setDetail(card);
                 setReadCards(previous =>
                   previous.includes(card.id) ? previous : [...previous, card.id]
@@ -1564,7 +1574,12 @@ export default function App() {
               showToast(saved.includes(detail.id) ? tr('Removed from saved.', '已取消收藏。') : tr('Saved locally.', '已收藏到本地。'));
             }}
             onShare={() => void shareText(`${detail.title}\n\n${detail.summary}\n${detail.url}`)}
-            onOpenRelated={setDetail}
+            onOpenRelated={card => {
+              setDetailLesson(false);
+              setDetail(card);
+            }}
+            lessonPool={allCards}
+            startWithLesson={detailLesson}
           />
         ) : null}
 

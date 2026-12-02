@@ -6,6 +6,7 @@ import { seedFor } from '../data/seed';
 import { fetchRssFeed } from '../lib/rss';
 import { coverForCard, fallbackCoverForCard } from '../lib/covers';
 import { cardKind, parseTopicIntent, rankCards } from '../lib/discoveryExperience';
+import { canLearnCard } from '../lib/lesson';
 import { isVoiceRecognitionSupported, startVoiceRecognition } from '../lib/voice';
 import type { VoiceSession } from '../lib/voice';
 import { useI18n } from '../i18n/I18nContext';
@@ -29,6 +30,8 @@ interface DiscoveryProps {
   onReact: (id: string, reaction: Reaction) => void;
   onSave: (id: string) => void;
   onOpen: (card: FeedCard) => void;
+  /** Open the card with its "Learn this" lesson. */
+  onLearn: (card: FeedCard) => void;
   onRefresh: () => void;
   onAddRss: (name: string, url: string, feed: RssFeed) => void;
   onNotice: (message: string) => void;
@@ -54,6 +57,7 @@ export function DiscoveryView({
   onReact,
   onSave,
   onOpen,
+  onLearn,
   onRefresh,
   onAddRss,
   onNotice,
@@ -92,6 +96,7 @@ export function DiscoveryView({
   }, [activeSource, enabled, filterCards, query, reactions, saved, topics]);
 
   const shown = visible.slice(0, visibleCount);
+  const learnable = useMemo(() => new Set(shown.filter(card => canLearnCard(card)).map(card => card.id)), [shown]);
   const orderedTopics = useMemo(() => {
     const order = new Map(topicOrder.map((topic, index) => [topic, index]));
     return topicOptions
@@ -511,6 +516,17 @@ export function DiscoveryView({
                   <div className="feed-footer">
                     <span>{card.published}</span>
                     <div className="reaction-row" onClick={event => event.stopPropagation()}>
+                      {learnable.has(card.id) ? (
+                        <button
+                          type="button"
+                          className="learn-button"
+                          aria-label={tr(`Learn this: ${card.title}`, `学一学：${card.title}`)}
+                          onClick={() => onLearn(card)}
+                        >
+                          <Icon name="spark" size={13} />
+                          {tr('Learn', '学一学')}
+                        </button>
+                      ) : null}
                       <button
                         type="button"
                         className={`reaction-button ${reaction === 'like' ? 'is-like' : ''}`}

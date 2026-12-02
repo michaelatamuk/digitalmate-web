@@ -10,6 +10,8 @@ import { artifactDownloadContent, artifactFilename, artifactSlides } from '../li
 import { parseMemoryProfile } from '../lib/memoryProfile';
 import { coverForCard, fallbackCoverForCard } from '../lib/covers';
 import { cardKind } from '../lib/discoveryExperience';
+import { canLearnCard } from '../lib/lesson';
+import { LessonPanel } from './LessonPanel';
 import { requestNativeNotificationPermission } from '../lib/native';
 import { normalizeBackendUrl, readLiveBackend, writeAutoBackend, writeLiveBackend } from '../lib/liveBackend';
 import { resetSharedHiveTransport } from '../transport/hiveBridge';
@@ -1997,7 +1999,9 @@ export function DetailView({
   onReact,
   onSave,
   onShare,
-  onOpenRelated
+  onOpenRelated,
+  lessonPool = [],
+  startWithLesson = false
 }: {
   card: FeedCard;
   reaction: Reaction;
@@ -2008,14 +2012,36 @@ export function DetailView({
   onSave: () => void;
   onShare: () => void;
   onOpenRelated: (card: FeedCard) => void;
+  /** Cards the local lesson provider may draw wrong quiz options from. */
+  lessonPool?: FeedCard[];
+  /** Opened from a card's "Learn this" button rather than its title. */
+  startWithLesson?: boolean;
 }) {
   const { tr } = useI18n();
   const scrollRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
+  const learnable = useMemo(() => canLearnCard(card), [card]);
+  const [lessonOpen, setLessonOpen] = useState(startWithLesson && learnable);
+  const [highlighted, setHighlighted] = useState<number | null>(null);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: 0, behavior: 'auto' });
-  }, [card.id]);
+    setLessonOpen(startWithLesson && learnable);
+    setHighlighted(null);
+  }, [card.id, learnable, startWithLesson]);
+
+  useEffect(() => {
+    if (highlighted === null) return;
+    const timer = window.setTimeout(() => setHighlighted(null), 2200);
+    return () => window.clearTimeout(timer);
+  }, [highlighted]);
+
+  const showBlock = (index: number) => {
+    const block = scrollRef.current?.querySelector<HTMLElement>(`[data-block-index="${index}"]`);
+    if (!block) return;
+    block.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setHighlighted(index);
+  };
 
   return (
     <div className="detail-layer" role="dialog" aria-modal="true" aria-label={card.title}>
@@ -2068,8 +2094,34 @@ export function DetailView({
               </span>
             ))}
           </div>
+          {learnable && !lessonOpen ? (
+            <button type="button" className="lesson-trigger" onClick={() => setLessonOpen(true)}>
+              <Icon name="spark" size={15} />
+              <span>
+                <strong>{tr('Learn this', '学一学')}</strong>
+                <em>{tr('Key points and a short quiz, quoted from the article', '要点和小测验，每条都引用原文')}</em>
+              </span>
+              <Icon name="chevronRight" size={15} />
+            </button>
+          ) : null}
+          {learnable && lessonOpen ? (
+            <LessonPanel
+              card={card}
+              pool={lessonPool}
+              onShowBlock={showBlock}
+              onClose={() => setLessonOpen(false)}
+            />
+          ) : null}
           <div className="detail-content">
-            {renderMarkdown(card.body.map(paragraph => paragraph).join('\n\n'))}
+            {card.body.map((paragraph, index) => (
+              <div
+                className={`detail-block ${highlighted === index ? 'is-highlighted' : ''}`}
+                data-block-index={index}
+                key={`${card.id}-block-${index}`}
+              >
+                {renderMarkdown(paragraph)}
+              </div>
+            ))}
           </div>
           {card.images && card.images.length > 1 ? (
             <div className="detail-gallery">

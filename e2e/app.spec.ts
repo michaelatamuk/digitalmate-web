@@ -1086,3 +1086,51 @@ test('home and settings have no critical accessibility violations', async ({ pag
   await page.keyboard.press('Escape');
   await expect(page.locator('.sheet-layer')).toHaveCount(0);
 });
+
+test('learns a discovery article with grounded key points and a quiz', async ({ page }) => {
+  await page.getByRole('button', { name: 'Discover' }).click();
+  const article = page.locator('.feed-card', { hasText: 'AI assistants move from chat to tasks' });
+  const video = page.locator('.feed-card', { hasText: 'Humanoid robots move from demos to factory shifts' });
+  await expect(article.locator('.learn-button')).toBeVisible();
+  await expect(video.locator('.learn-button'), 'video cards offer no lesson').toHaveCount(0);
+
+  await article.getByRole('button', { name: /^Learn this:/ }).click();
+  const panel = page.getByRole('region', { name: 'Lesson' });
+  await expect(panel).toBeVisible();
+  await expect(panel.getByRole('button', { name: 'Standard' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(panel.locator('.lesson-points > li')).toHaveCount(4);
+
+  await panel.getByRole('button', { name: 'Simple' }).click();
+  await expect(panel.locator('.lesson-points > li')).toHaveCount(3);
+
+  await panel.getByRole('button', { name: 'Quote' }).first().click();
+  await expect(panel.locator('.lesson-quote')).toBeVisible();
+  await panel.locator('.lesson-points .lesson-source-link').first().click();
+  await expect(page.locator('.detail-block.is-highlighted')).toHaveCount(1);
+
+  const scan = await new AxeBuilder({ page }).include('.lesson-panel').analyze();
+  expect(
+    scan.violations
+      .filter(violation => violation.impact === 'critical' || violation.impact === 'serious')
+      .map(violation => violation.id)
+  ).toEqual([]);
+
+  await panel.getByRole('button', { name: /Start quiz/ }).click();
+  await expect(panel.locator('.lesson-quiz-head span')).toHaveText('1 / 3');
+  await expect(panel.locator('.lesson-points'), 'key points are hidden while the quiz runs').toHaveCount(0);
+  for (let index = 0; index < 3; index += 1) {
+    await panel.locator('.lesson-option').first().click();
+    await expect(panel.locator('.lesson-option').first()).toBeDisabled();
+    await expect(panel.locator('.lesson-option.is-right')).toHaveCount(1);
+    await expect(panel.locator('.lesson-feedback strong')).toHaveText(/Correct|Not quite/);
+    await panel.locator('.lesson-feedback .primary-action').click();
+  }
+  await expect(panel.locator('.lesson-score strong')).toHaveText(/You got [0-3] \/ 3/);
+  await expect(panel.locator('.lesson-points > li'), 'key points come back with the score').toHaveCount(3);
+  await panel.getByRole('button', { name: 'Try again' }).click();
+  await expect(panel.locator('.lesson-quiz-head span')).toHaveText('1 / 3');
+
+  await panel.getByRole('button', { name: 'Close lesson' }).click();
+  await expect(panel).toHaveCount(0);
+  await expect(page.locator('.lesson-trigger')).toBeVisible();
+});
