@@ -7752,3 +7752,70 @@ button.game-tile:disabled {
 .game-compare .game-note {
   margin-top: 10px;
 }
+
+.game-challenge-banner {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.game-challenge {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--glass-strong);
+  border: 1px solid var(--line-soft);
+}
+
+.game-challenge-summary {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.game-challenge-link {
+  margin: 0;
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.game-challenge-link a {
+  color: var(--accent-deep);
+}
+
+.game-challenge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.game-challenge-row .primary-action {
+  flex: 0 0 auto;
+}
+
+.game-challenge-name {
+  display: grid;
+  flex: 1 1 160px;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.game-challenge-name input {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--glass-strong);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}

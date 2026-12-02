@@ -1127,3 +1127,51 @@ test('plays the game of the day and compares the time with everyone', async ({ p
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: /Game of the day/ })).toContainText('Solved in');
 });
+
+test('challenges a friend, who opens the link, plays and sees who won', async ({ page, browser }) => {
+  test.setTimeout(90_000);
+  const { puzzleDate, puzzleFor, solve } = await import('../src/domain/dailyGame');
+  const puzzle = puzzleFor(puzzleDate(Date.now()));
+  const solution = solve(puzzle.numbers).solution as string;
+  const solveToday = async (target: Page, waitMs = 0) => {
+    const sheet = target.getByRole('dialog', { name: 'Game of the day' });
+    await sheet.getByRole('button', { name: 'Start' }).click();
+    // Times under two seconds are not plausible and cannot be used for a challenge.
+    if (waitMs) await target.waitForTimeout(waitMs);
+    const tiles = sheet.getByRole('group', { name: 'Numbers' });
+    const operators = sheet.getByRole('group', { name: 'Operators' });
+    for (const token of solution.match(/\d+|[()+−×÷]/g) ?? []) {
+      if (/\d/.test(token)) await tiles.getByRole('button', { name: token, exact: true }).first().click();
+      else await operators.getByRole('button', { name: token, exact: true }).click();
+    }
+    await sheet.getByRole('button', { name: 'Check' }).click();
+    await expect(sheet.locator('.game-result-time')).toBeVisible();
+    return sheet;
+  };
+
+  // Mei solves and sends a challenge.
+  await page.getByRole('button', { name: /Game of the day/ }).click();
+  const mine = await solveToday(page, 2_200);
+  await mine.getByLabel('Your name (optional)').fill('Mei');
+  await mine.getByRole('button', { name: 'Challenge a friend' }).click();
+  await expect(mine.getByText('Challenge sent.')).toBeVisible();
+  const link = await mine.locator('.game-challenge-link a').getAttribute('href');
+  expect(link).toMatch(/\?challenge=[a-z2-9]{8}$/);
+
+  // A friend, on another device, opens the link: the game opens with the challenge.
+  const friendContext = await browser.newContext();
+  await friendContext.addInitScript(() => window.localStorage.setItem('digitalmate.web.v2.welcomeSeen.v1', 'true'));
+  const friend = await friendContext.newPage();
+  await friend.goto(link as string);
+  const theirs = friend.getByRole('dialog', { name: 'Game of the day' });
+  await expect(theirs.locator('.game-challenge-banner')).toContainText('Mei challenges you: beat');
+  await expect(friend).toHaveURL(/\/$/);
+  await solveToday(friend);
+  await expect(theirs.locator('.game-challenge-banner')).toContainText(/You beat Mei by|Mei was faster by|Dead heat with Mei/);
+  await friendContext.close();
+
+  // Mei comes back and sees how the friend did.
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: /Game of the day/ }).click();
+  await expect(page.locator('.game-challenge-summary')).toContainText(/1 friend took your challenge · [01] beat you/);
+});

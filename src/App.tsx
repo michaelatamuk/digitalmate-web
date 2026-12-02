@@ -46,7 +46,7 @@ import type { CapabilityOption, ModelOption, PersonaId, ProjectOption } from './
 import { CapabilitiesSheet, ModelSheet, PersonaSheet, ProjectSheet, modelLabel } from './components/ComposerSheets';
 import { LabsSheet } from './components/LabsSheet';
 import { DailyGameSheet } from './components/DailyGameSheet';
-import { dailyGameHomeStatus } from './transport/dailyGame';
+import { CHALLENGE_PARAM, challengeCodeFrom, dailyGameHomeStatus } from './transport/dailyGame';
 import { HiveSheet } from './components/HiveSheet';
 import { WelcomeDeck } from './components/WelcomeDeck';
 import { speakText, stopSpeaking } from './lib/voice';
@@ -117,6 +117,15 @@ export default function App() {
   const [taskFocus, setTaskFocus] = useState<string | null>(null);
   const [detail, setDetail] = useState<FeedCard | null>(null);
   const [dailyGame, setDailyGame] = useState(() => dailyGameHomeStatus());
+  // A friend's challenge link (?challenge=code) opens straight into the game.
+  const [challengeCode] = useState(() => (typeof window === 'undefined' ? null : challengeCodeFrom(window.location.search)));
+  useEffect(() => {
+    if (!challengeCode) return;
+    setSheet('dailyGame');
+    const url = new URL(window.location.href);
+    url.searchParams.delete(CHALLENGE_PARAM);
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+  }, [challengeCode]);
   const [detailItem, setDetailItem] = useState<ItemDetail | null>(null);
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [toast, setToast] = useState('');
@@ -1413,6 +1422,7 @@ export default function App() {
             }}
             onShare={text => void shareText(text)}
             onChanged={() => setDailyGame(dailyGameHomeStatus())}
+            challengeCode={challengeCode}
           />
         ) : null}
         {sheet === 'hive' && hiveEnabled ? <HiveSheet onClose={() => setSheet(null)} onNotice={showToast} /> : null}

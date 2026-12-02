@@ -3,8 +3,11 @@ import { Sheet } from './Overlays';
 import { useI18n } from '../i18n/I18nContext';
 import { TARGET, formatDuration, previewValue, solve } from '../domain/dailyGame';
 import type { AnswerProblem, DailyStats } from '../domain/dailyGame';
-import { DailyGameClient } from '../transport/dailyGame';
-import type { DailyGameSession } from '../transport/dailyGame';
+import { DailyGameClient, challengeLink } from '../transport/dailyGame';
+import type { ChallengeView, DailyGameSession } from '../transport/dailyGame';
+import { readStorage, writeStorage } from '../lib/storage';
+
+const CHALLENGE_NAME_KEY = 'digitalmate.web.v2.dailyGame.challengeName';
 
 type Piece = { kind: 'tile'; tile: number } | { kind: 'op'; value: '+' | '−' | '×' | '÷' | '(' | ')' };
 
@@ -50,15 +53,48 @@ function Histogram({ stats, yourMs }: { stats: DailyStats; yourMs: number | null
   );
 }
 
+/** "Mei challenges you", and after finishing, who won. */
+function ChallengeBanner({ challenge, finished }: { challenge: ChallengeView; finished: DailyGameSession['finished'] }) {
+  const { tr } = useI18n();
+  if (challenge.you === 'owner') return null;
+  const who = challenge.name ?? tr('A friend', '一位朋友');
+  const theirs = formatDuration(challenge.ms);
+  let text: string;
+  if (!challenge.current) {
+    text = tr(
+      `${who}’s challenge was for an earlier puzzle (${theirs}). Today’s puzzle is a new one, have a go!`,
+      `${who} 的挑战是之前的题目（${theirs}）。今天是新题，来试试吧！`
+    );
+  } else if (!finished) {
+    text = tr(`🏁 ${who} challenges you: beat ${theirs}`, `🏁 ${who} 向你发起挑战：用时少于 ${theirs}`);
+  } else if (finished.gaveUp || finished.ms === null) {
+    text = tr(`${who} solved it in ${theirs}. Get them tomorrow!`, `${who} 用时 ${theirs}。明天再赢回来！`);
+  } else if (finished.ms < challenge.ms) {
+    text = tr(`🎉 You beat ${who} by ${formatDuration(challenge.ms - finished.ms)}!`, `🎉 你比 ${who} 快了 ${formatDuration(challenge.ms - finished.ms)}！`);
+  } else if (finished.ms === challenge.ms) {
+    text = tr(`Dead heat with ${who}!`, `和 ${who} 打成平手！`);
+  } else {
+    text = tr(`${who} was faster by ${formatDuration(finished.ms - challenge.ms)}. Rematch tomorrow?`, `${who} 比你快 ${formatDuration(finished.ms - challenge.ms)}。明天再比？`);
+  }
+  return (
+    <p className="game-challenge-banner" role="status">
+      {text}
+    </p>
+  );
+}
+
 export function DailyGameSheet({
   onClose,
   onShare,
-  onChanged
+  onChanged,
+  challengeCode = null
 }: {
   onClose: () => void;
   onShare: (text: string) => void;
   /** Called after a result is saved, so the home card can refresh. */
   onChanged?: () => void;
+  /** A friend's challenge this sheet was opened from. */
+  challengeCode?: string | null;
 }) {
   const { tr, lang } = useI18n();
   const client = useMemo(() => new DailyGameClient(), []);
@@ -67,13 +103,27 @@ export function DailyGameSheet({
   const [problem, setProblem] = useState<AnswerProblem | 'unavailable' | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirmGiveUp, setConfirmGiveUp] = useState(false);
+  const [incoming, setIncoming] = useState<ChallengeView | null>(null);
+  const [mine, setMine] = useState<ChallengeView | null>(null);
+  const [challengeName, setChallengeName] = useState(() => readStorage<string>(CHALLENGE_NAME_KEY, ''));
+  const [challengeError, setChallengeError] = useState(false);
   const opened = useRef(false);
 
   useEffect(() => {
     if (opened.current) return;
     opened.current = true;
     void client.open().then(setSession);
-  }, [client]);
+    if (challengeCode) void client.openChallenge(challengeCode).then(setIncoming);
+  }, [client, challengeCode]);
+
+  // Once finished: count this player as a taker of the friend's challenge, and load their own.
+  const finishedNow = Boolean(session?.finished);
+  const ownCode = session?.challengeCode ?? null;
+  useEffect(() => {
+    if (!finishedNow) return;
+    if (challengeCode) void client.openChallenge(challengeCode).then(view => view && setIncoming(view));
+    if (ownCode) void client.openChallenge(ownCode).then(setMine);
+  }, [client, finishedNow, challengeCode, ownCode]);
 
   const playing = Boolean(session && session.startedAt !== null && !session.finished);
   const now = useNow(playing);
@@ -133,6 +183,34 @@ export function DailyGameSheet({
     setPieces(previous => [...previous, piece]);
   };
 
+  const sendChallenge = async () => {
+    if (!session) return;
+    setBusy(true);
+    setChallengeError(false);
+    try {
+      writeStorage(CHALLENGE_NAME_KEY, challengeName.trim());
+      const view = await client.createChallenge(session, challengeName.trim());
+      setMine(view);
+      setSession({ ...session, challengeCode: view.code });
+      const link = challengeLink(view.code);
+      if (link) {
+        const time = formatDuration(view.ms);
+        onShare(
+          tr(
+            `I solved today’s DigitalMate 24 in ${time}. Can you beat me? 🎯 ${link}`,
+            `我用 ${time} 解出了今天的 DigitalMate 24 点，你能更快吗？🎯 ${link}`
+          )
+        );
+      }
+    } catch {
+      setChallengeError(true);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const banner = incoming ? <ChallengeBanner challenge={incoming} finished={session.finished} /> : null;
+
   const header = (
     <div className="game-meta">
       <span>{dateLabel}</span>
@@ -162,6 +240,7 @@ export function DailyGameSheet({
       <Sheet title={tr('Game of the day', '每日一题')} subtitle={tr('24 game', '24点')} onClose={onClose}>
         <div className="daily-game is-finished">
           {header}
+          {banner}
           <section className="game-result" aria-live="polite">
             {finished.gaveUp ? (
               <>
@@ -215,6 +294,47 @@ export function DailyGameSheet({
             </p>
           )}
 
+          {!finished.gaveUp && session.mode === 'shared' && challengeLink('preview') ? (
+            <section className="game-challenge" aria-label={tr('Challenge a friend', '挑战好友')}>
+              {mine ? (
+                <p className="game-challenge-summary" role="status">
+                  {mine.takers === 0
+                    ? tr('Challenge sent. You’ll see here how your friends did.', '挑战已发出，好友的成绩会显示在这里。')
+                    : tr(
+                        `${mine.takers} ${mine.takers === 1 ? 'friend' : 'friends'} took your challenge · ${mine.beatOwner} beat you`,
+                        `${mine.takers} 位好友接受了挑战 · ${mine.beatOwner} 位比你快`
+                      )}
+                </p>
+              ) : (
+                <p className="game-challenge-summary">{tr('Think a friend can beat your time? Send them today’s puzzle.', '觉得朋友能比你快？把今天的题目发给他。')}</p>
+              )}
+              {mine ? (
+                <p className="game-challenge-link">
+                  <a href={challengeLink(mine.code) ?? undefined}>{challengeLink(mine.code)}</a>
+                </p>
+              ) : null}
+              <div className="game-challenge-row">
+                <label className="game-challenge-name">
+                  <span>{tr('Your name (optional)', '你的名字（选填）')}</span>
+                  <input
+                    value={challengeName}
+                    maxLength={24}
+                    autoComplete="nickname"
+                    onChange={event => setChallengeName(event.target.value)}
+                  />
+                </label>
+                <button type="button" className="primary-action" disabled={busy} onClick={() => void sendChallenge()}>
+                  {mine ? tr('Send again', '再次发送') : tr('Challenge a friend', '挑战好友')}
+                </button>
+              </div>
+              {challengeError ? (
+                <p className="game-problem" role="alert">
+                  {tr('Could not create the challenge. Try again.', '暂时无法创建挑战，请重试。')}
+                </p>
+              ) : null}
+            </section>
+          ) : null}
+
           <div className="game-footer">
             <span>
               {streak > 0 ? tr(`🔥 ${streak}-day streak`, `🔥 连续 ${streak} 天`) : null}
@@ -236,6 +356,7 @@ export function DailyGameSheet({
       <Sheet title={tr('Game of the day', '每日一题')} subtitle={tr('24 game', '24点')} onClose={onClose}>
         <div className="daily-game">
           {header}
+          {banner}
           <p className="game-rules">
             {tr(
               `Use all four numbers, each exactly once, with + − × ÷ and brackets to make ${TARGET}. Everyone gets the same numbers today. The clock starts when you press Start.`,
@@ -263,6 +384,7 @@ export function DailyGameSheet({
     <Sheet title={tr('Game of the day', '每日一题')} subtitle={tr('24 game', '24点')} onClose={onClose}>
       <div className="daily-game">
         {header}
+        {banner}
         <div className="game-tiles" role="group" aria-label={tr('Numbers', '数字')}>
           {puzzle.numbers.map((value, index) => (
             <button

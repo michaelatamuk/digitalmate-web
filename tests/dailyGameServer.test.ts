@@ -58,7 +58,7 @@ describe('daily game service', () => {
     const before = service.todayView(player(1));
     expect(before.puzzle).toEqual(PUZZLE);
     expect(before.stats).toBeNull();
-    expect(before.you).toEqual({ startedAt: null, result: null, standing: null });
+    expect(before.you).toEqual({ startedAt: null, result: null, standing: null, challengeCode: null });
     expect(before.nextPuzzleAt).toBe(Date.parse('2026-12-02T16:00:00Z'));
   });
 

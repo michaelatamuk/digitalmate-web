@@ -1,4 +1,5 @@
 import { apiUrl } from '../lib/api';
+import { liveBackendBase } from '../lib/liveBackend';
 import { readStorage, writeStorage } from '../lib/storage';
 import { checkAnswer, puzzleDate, puzzleFor } from '../domain/dailyGame';
 import type { AnswerProblem, DailyPuzzle, DailyStats, PlayerStanding } from '../domain/dailyGame';
@@ -41,6 +42,43 @@ export interface DailyGameSession {
   stats: DailyStats | null;
   /** Whose results `stats` covers: every DigitalMate player, or only this server's; null offline. */
   statsScope: StatsScope | null;
+  /** The challenge this player issued for today's puzzle, if any. */
+  challengeCode: string | null;
+}
+
+/** A friend's challenge, as the server reports it (see server/dailyGame.ts ChallengeView). */
+export interface ChallengeView {
+  code: string;
+  puzzleId: string;
+  date: string;
+  name: string | null;
+  ms: number;
+  current: boolean;
+  you: 'owner' | 'taker' | 'visitor';
+  yourResult: { ms: number | null; gaveUp: boolean } | null;
+  takers: number;
+  beatOwner: number;
+}
+
+export const CHALLENGE_PARAM = 'challenge';
+const CHALLENGE_CODE = /^[a-z2-9]{8}$/;
+
+/** The challenge code in a link such as `https://app.example/?challenge=k7m2q9xr`, or null. */
+export function challengeCodeFrom(search: string): string | null {
+  const code = new URLSearchParams(search).get(CHALLENGE_PARAM)?.trim().toLowerCase() ?? '';
+  return CHALLENGE_CODE.test(code) ? code : null;
+}
+
+/**
+ * Where a friend can open a challenge: the configured server, which also serves the web app, or
+ * this page's own origin on the web. Null inside the Android app without a server address, since
+ * its https://localhost origin means nothing on another phone.
+ */
+export function challengeLink(code: string, origin: string = typeof window === 'undefined' ? '' : window.location.origin): string | null {
+  const appShell = origin === 'https://localhost' || origin.startsWith('capacitor://');
+  const base = liveBackendBase() || (appShell ? '' : origin);
+  if (!base) return null;
+  return `${base}/?${CHALLENGE_PARAM}=${encodeURIComponent(code)}`;
 }
 
 export type StatsScope = 'everyone' | 'this-server';
@@ -150,7 +188,8 @@ export class DailyGameClient {
       finished: day && (day.ms !== null || day.gaveUp) ? day : null,
       standing: null,
       stats: null,
-      statsScope: null
+      statsScope: null,
+      challengeCode: null
     };
   }
 
@@ -165,7 +204,12 @@ export class DailyGameClient {
         puzzle: DailyPuzzle;
         serverTime: number;
         nextPuzzleAt: number;
-        you: { startedAt: number | null; result: { ms: number | null; gaveUp: boolean } | null; standing: PlayerStanding | null };
+        you: {
+          startedAt: number | null;
+          result: { ms: number | null; gaveUp: boolean } | null;
+          standing: PlayerStanding | null;
+          challengeCode?: string | null;
+        };
         stats: DailyStats | null;
         statsScope?: StatsScope;
       }>(`/api/daily-game/today?player=${encodeURIComponent(this.state.playerId)}`);
@@ -187,10 +231,33 @@ export class DailyGameClient {
         finished,
         standing: view.you.standing,
         stats: view.stats,
-        statsScope: view.stats ? scopeOf(view.statsScope) : null
+        statsScope: view.stats ? scopeOf(view.statsScope) : null,
+        challengeCode: view.you.challengeCode ?? null
       };
     } catch {
       return this.localSession();
+    }
+  }
+
+  /** Issues this player's challenge for a puzzle they solved; the server copies the judged time. */
+  async createChallenge(session: DailyGameSession, name: string): Promise<ChallengeView> {
+    const view = await this.call<ChallengeView>('/api/daily-game/challenge', {
+      method: 'POST',
+      body: JSON.stringify({ playerId: this.state.playerId, puzzleId: session.puzzle.id, name })
+    });
+    if (!view || typeof view.code !== 'string') throw new Error('Unexpected challenge payload');
+    return view;
+  }
+
+  /** A challenge as this player sees it; null when it has ended, does not exist or cannot be reached. */
+  async openChallenge(code: string): Promise<ChallengeView | null> {
+    try {
+      const view = await this.call<ChallengeView>(
+        `/api/daily-game/challenge/${encodeURIComponent(code)}?player=${encodeURIComponent(this.state.playerId)}`
+      );
+      return view && typeof view.ms === 'number' ? view : null;
+    } catch {
+      return null;
     }
   }
 

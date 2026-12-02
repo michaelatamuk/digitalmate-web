@@ -1,3 +1,4 @@
+import { randomInt } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { join, resolve } from 'node:path';
@@ -55,6 +56,58 @@ export interface DayRecord {
   results: Record<string, StoredResult>;
   /** New players per network key today. Keys are salted hashes, never addresses; dropped after the day. */
   networks?: Record<string, number>;
+  /** Challenges issued from this day's results, by code. */
+  challenges?: Record<string, ChallengeRecord>;
+}
+
+/** A challenge a solver sends to friends: "beat my time on today's puzzle". */
+export interface ChallengeRecord {
+  owner: string;
+  /** The owner's judged time, copied when the challenge was issued. */
+  ms: number;
+  /** Display name the owner chose for the link, or null for "a friend". */
+  name: string | null;
+  createdAt: number;
+  /** Friends who finished the same puzzle after opening the challenge. */
+  takers: Record<string, { ms: number | null; gaveUp: boolean }>;
+}
+
+/** What a challenge link shows; never the answer, never other players' ids. */
+export interface ChallengeView {
+  code: string;
+  puzzleId: string;
+  date: string;
+  name: string | null;
+  ms: number;
+  /** The challenge is for today's puzzle (false once its day is over). */
+  current: boolean;
+  you: 'owner' | 'taker' | 'visitor';
+  /** The viewer's own result on that puzzle, when they have one. */
+  yourResult: { ms: number | null; gaveUp: boolean } | null;
+  takers: number;
+  /** Takers who solved faster than the owner. */
+  beatOwner: number;
+}
+
+const CHALLENGE_CODE = /^[a-z2-9]{8}$/;
+const CHALLENGE_ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
+export const MAX_CHALLENGE_TAKERS = 500;
+const MAX_NAME_CHARS = 24;
+
+function challengeCode(): string {
+  let code = '';
+  for (let index = 0; index < 8; index += 1) code += CHALLENGE_ALPHABET[randomInt(CHALLENGE_ALPHABET.length)];
+  return code;
+}
+
+/** A short display name: no control characters, single spaces, at most 24 characters. */
+export function cleanChallengeName(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const clean = [...value.normalize('NFC').replace(/\p{C}/gu, '').replace(/\s+/g, ' ').trim()]
+    .slice(0, MAX_NAME_CHARS)
+    .join('')
+    .trim();
+  return clean || null;
 }
 
 export interface DailyGameStore {
@@ -134,6 +187,8 @@ export type DailyGameErrorCode =
   | 'expired'
   | 'day_full'
   | 'rate_limited'
+  | 'not_finished'
+  | 'unknown_challenge'
   | 'wrong_answer';
 
 export class DailyGameError extends Error {
@@ -151,6 +206,8 @@ export interface PlayerView {
   startedAt: number | null;
   result: StoredResult | null;
   standing: PlayerStanding | null;
+  /** The challenge this player issued today, so a reinstalled app finds it again. */
+  challengeCode: string | null;
 }
 
 export interface TodayView {
@@ -278,7 +335,8 @@ export class DailyGameService {
       you: {
         startedAt: id ? record.starts[id] ?? null : null,
         result,
-        standing: id ? DailyGameService.standing(record, id) : null
+        standing: id ? DailyGameService.standing(record, id) : null,
+        challengeCode: id ? DailyGameService.ownChallenge(record, id) : null
       },
       stats: result ? DailyGameService.stats(record) : null
     };
@@ -306,6 +364,80 @@ export class DailyGameService {
     record.starts[id] = this.now();
     this.store.write(date, record);
     return { startedAt: record.starts[id], serverTime: this.now() };
+  }
+
+  private static ownChallenge(record: DayRecord, playerId: string): string | null {
+    for (const [code, challenge] of Object.entries(record.challenges ?? {})) if (challenge.owner === playerId) return code;
+    return null;
+  }
+
+  /**
+   * Issues (or returns) this player's challenge for a puzzle they solved. The time comes from the
+   * server's own record, so a link can never claim a time its owner did not get.
+   */
+  createChallenge(playerId: unknown, puzzleId: unknown, name: unknown): ChallengeView {
+    const id = DailyGameService.player(playerId);
+    const date = this.playableDate(puzzleId);
+    const record = this.record(date);
+    const result = record.results[id];
+    if (!result || result.gaveUp || result.ms === null || result.ms < MIN_PLAUSIBLE_MS) {
+      throw new DailyGameError('not_finished', 409, 'Solve the puzzle before challenging a friend');
+    }
+    const challenges = (record.challenges ??= {});
+    let code = DailyGameService.ownChallenge(record, id);
+    const cleanName = cleanChallengeName(name);
+    if (code) {
+      challenges[code] = { ...challenges[code], name: cleanName ?? challenges[code].name };
+    } else {
+      do code = challengeCode();
+      while (challenges[code]);
+      challenges[code] = { owner: id, ms: result.ms, name: cleanName, createdAt: this.now(), takers: {} };
+    }
+    this.store.write(date, record);
+    return this.viewOf(code, date, record, id);
+  }
+
+  /**
+   * What a challenge link shows. A viewer who has finished the same puzzle is counted as a taker,
+   * so the owner sees how their friends did.
+   */
+  challenge(code: unknown, viewerId?: unknown): ChallengeView {
+    if (typeof code !== 'string' || !CHALLENGE_CODE.test(code)) {
+      throw new DailyGameError('unknown_challenge', 404, 'That challenge does not exist');
+    }
+    const viewer = viewerId === undefined || viewerId === null ? null : DailyGameService.player(viewerId);
+    const today = this.today();
+    for (const date of [today, dayBefore(today)]) {
+      const record = this.store.read(date);
+      const challenge = record?.challenges?.[code];
+      if (!record || !challenge) continue;
+      const result = viewer ? record.results[viewer] : undefined;
+      if (viewer && viewer !== challenge.owner && result && !challenge.takers[viewer] &&
+          Object.keys(challenge.takers).length < MAX_CHALLENGE_TAKERS) {
+        challenge.takers[viewer] = { ms: result.ms, gaveUp: result.gaveUp };
+        this.store.write(date, record);
+      }
+      return this.viewOf(code, date, record, viewer);
+    }
+    throw new DailyGameError('unknown_challenge', 404, 'That challenge has ended or does not exist');
+  }
+
+  private viewOf(code: string, date: string, record: DayRecord, viewer: string | null): ChallengeView {
+    const challenge = record.challenges![code];
+    const takers = Object.values(challenge.takers);
+    const result = viewer ? record.results[viewer] : undefined;
+    return {
+      code,
+      puzzleId: record.puzzleId,
+      date,
+      name: challenge.name,
+      ms: challenge.ms,
+      current: date === this.today(),
+      you: viewer === challenge.owner ? 'owner' : viewer && challenge.takers[viewer] ? 'taker' : 'visitor',
+      yourResult: result ? { ms: result.ms, gaveUp: result.gaveUp } : null,
+      takers: takers.length,
+      beatOwner: takers.filter(taker => !taker.gaveUp && taker.ms !== null && taker.ms < challenge.ms).length
+    };
   }
 
   /** Remembers that the shared tally has taken this player's result, so it is not reported twice. */
@@ -433,6 +565,16 @@ export function createDailyGameHandler(
         const date = dateOfPuzzleId(body.puzzleId);
         const network = date ? options.networkFor?.(request, date) : undefined;
         sendJson(response, 200, shared.service.start(body.playerId, body.puzzleId, network));
+        return;
+      }
+      if (route === 'challenge' && request.method === 'POST') {
+        const body = await readJson(request);
+        sendJson(response, 200, shared.service.createChallenge(body.playerId, body.puzzleId, body.name));
+        return;
+      }
+      if (route.startsWith('challenge/') && request.method === 'GET') {
+        const player = url.searchParams.get('player');
+        sendJson(response, 200, shared.service.challenge(route.slice('challenge/'.length), player ?? undefined));
         return;
       }
       if (route === 'result' && request.method === 'POST') {
