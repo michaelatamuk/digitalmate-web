@@ -45,6 +45,8 @@ import { DEFAULT_PERSONA, PERSONAS, DEFAULT_PROJECTS, personaById, personaName, 
 import type { CapabilityOption, ModelOption, PersonaId, ProjectOption } from './data/personas';
 import { CapabilitiesSheet, ModelSheet, PersonaSheet, ProjectSheet, modelLabel } from './components/ComposerSheets';
 import { LabsSheet } from './components/LabsSheet';
+import { DailyGameSheet } from './components/DailyGameSheet';
+import { dailyGameHomeStatus } from './transport/dailyGame';
 import { HiveSheet } from './components/HiveSheet';
 import { WelcomeDeck } from './components/WelcomeDeck';
 import { speakText, stopSpeaking } from './lib/voice';
@@ -58,7 +60,7 @@ import { hasLiveBackend, readAutoBackend, readLiveBackend, writeAutoBackend } fr
 import { BottomNav, DetailView, HistorySheet, MemorySheet, MoreSheet, SettingsSheet, SkillsSheet, ArtifactsSheet, TaskShellSheet, Toast } from './components/Overlays';
 
 type Tab = 'chat' | 'discover';
-type SheetName = 'history' | 'more' | 'skills' | 'settings' | 'memory' | 'artifacts' | 'tasks' | 'persona' | 'model' | 'project' | 'capabilities' | 'labs' | 'hive' | null;
+type SheetName = 'history' | 'more' | 'skills' | 'settings' | 'memory' | 'artifacts' | 'tasks' | 'persona' | 'model' | 'project' | 'capabilities' | 'labs' | 'hive' | 'dailyGame' | null;
 
 const defaultSettings: Settings = {
   cloudBackend: 'local',
@@ -114,6 +116,7 @@ export default function App() {
   const [sheet, setSheet] = useState<SheetName>(null);
   const [taskFocus, setTaskFocus] = useState<string | null>(null);
   const [detail, setDetail] = useState<FeedCard | null>(null);
+  const [dailyGame, setDailyGame] = useState(() => dailyGameHomeStatus());
   const [detailItem, setDetailItem] = useState<ItemDetail | null>(null);
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [toast, setToast] = useState('');
@@ -1203,6 +1206,8 @@ export default function App() {
                   setTaskFocus(id);
                   setSheet('tasks');
                 }}
+                dailyGame={dailyGame}
+                onOpenDailyGame={() => setSheet('dailyGame')}
               />
             ) : (
               <ChatView
@@ -1400,6 +1405,16 @@ export default function App() {
           />
         ) : null}
         {sheet === 'labs' ? <LabsSheet onClose={() => setSheet(null)} onNotice={showToast} /> : null}
+        {sheet === 'dailyGame' ? (
+          <DailyGameSheet
+            onClose={() => {
+              setDailyGame(dailyGameHomeStatus());
+              setSheet(null);
+            }}
+            onShare={text => void shareText(text)}
+            onChanged={() => setDailyGame(dailyGameHomeStatus())}
+          />
+        ) : null}
         {sheet === 'hive' && hiveEnabled ? <HiveSheet onClose={() => setSheet(null)} onNotice={showToast} /> : null}
         <A11yAnnouncer />
         {sheet === 'skills' ? (

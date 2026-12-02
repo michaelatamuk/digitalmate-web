@@ -11,6 +11,8 @@ playwright-report/
 # Points the Hive sheet at the local reference bridge; no secrets.
 !.env.bridge
 *.log
+# Game of the day results written by the bridge server
+.data/
 .DS_Store
 Thumbs.db
 .idea/

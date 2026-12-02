@@ -33,7 +33,7 @@ export default defineConfig({
       command: `npm run dev -- --port ${port}`,
       url: baseURL,
       reuseExistingServer: false,
-      env: { VITE_AUTO_BACKEND: 'off' },
+      env: { VITE_AUTO_BACKEND: 'off', DAILY_GAME_DATA_DIR: 'test-results/daily-game-data' },
       timeout: 120_000
     },
     {
@@ -47,7 +47,7 @@ export default defineConfig({
       command: `npm run dev -- --port ${bridgedPort} --mode bridge`,
       url: `http://127.0.0.1:${bridgedPort}`,
       reuseExistingServer: false,
-      env: { VITE_AUTO_BACKEND: 'off' },
+      env: { VITE_AUTO_BACKEND: 'off', DAILY_GAME_DATA_DIR: 'test-results/daily-game-data' },
       timeout: 120_000
     }
   ]

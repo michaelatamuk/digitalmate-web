@@ -3,6 +3,8 @@ import type { Message } from '../types';
 import { Icon, type IconName } from './Icons';
 import { useI18n } from '../i18n/I18nContext';
 import { BeeBou } from './BeeBou';
+import { formatDuration } from '../domain/dailyGame';
+import type { DailyGameHomeStatus } from '../transport/dailyGame';
 
 function greetingFor(hour: number, tr: (en: string, zh: string) => string): string {
   if (hour < 6) return tr('Late night', '夜深了');
@@ -23,7 +25,9 @@ export function HomeView({
   onOpenPersona,
   recentTasks,
   onOpenTasks,
-  onResumeTask
+  onResumeTask,
+  dailyGame,
+  onOpenDailyGame
 }: {
   messages: Message[];
   reducedMotion: boolean;
@@ -37,6 +41,8 @@ export function HomeView({
   recentTasks?: Array<{ id: string; title: string; status: string }>;
   onOpenTasks?: () => void;
   onResumeTask?: (id: string) => void;
+  dailyGame?: DailyGameHomeStatus;
+  onOpenDailyGame?: () => void;
 }) {
   const { lang, tr, locale } = useI18n();
   const [now, setNow] = useState(() => new Date());
@@ -121,6 +127,28 @@ export function HomeView({
           <span className="continue-copy">
             <em>{tr('Continue last chat', '继续上次对话')}</em>
             <strong>{lastUser.text}</strong>
+          </span>
+          <Icon name="chevronRight" size={18} />
+        </button>
+      ) : null}
+
+      {dailyGame && onOpenDailyGame ? (
+        <button type="button" className="continue-card game-home-card" onClick={onOpenDailyGame}>
+          <span className="continue-icon game-home-icon" aria-hidden="true">
+            24
+          </span>
+          <span className="continue-copy">
+            <em>{tr('Game of the day · same puzzle for everyone', '每日一题 · 所有人同一道题')}</em>
+            <strong>
+              {dailyGame.solvedMs !== null
+                ? tr(`Solved in ${formatDuration(dailyGame.solvedMs)} · see how you compare`, `用时 ${formatDuration(dailyGame.solvedMs)} · 看看你的排名`)
+                : dailyGame.gaveUp
+                  ? tr('See today’s answer and results', '查看今日答案和成绩')
+                  : dailyGame.started
+                    ? tr('Continue today’s 24 game', '继续今天的 24点')
+                    : tr('Make 24 with today’s four numbers', '用今天的四个数字算出 24')}
+              {dailyGame.streak > 0 ? ` · 🔥 ${dailyGame.streak}` : ''}
+            </strong>
           </span>
           <Icon name="chevronRight" size={18} />
         </button>

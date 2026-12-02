@@ -1086,3 +1086,44 @@ test('home and settings have no critical accessibility violations', async ({ pag
   await page.keyboard.press('Escape');
   await expect(page.locator('.sheet-layer')).toHaveCount(0);
 });
+
+test('plays the game of the day and compares the time with everyone', async ({ page }) => {
+  const { puzzleDate, puzzleFor, solve } = await import('../src/domain/dailyGame');
+  const puzzle = puzzleFor(puzzleDate(Date.now()));
+  const solution = solve(puzzle.numbers).solution as string;
+
+  await page.getByRole('button', { name: /Game of the day/ }).click();
+  const sheet = page.getByRole('dialog', { name: 'Game of the day' });
+  await expect(sheet.locator('.game-tiles.is-hidden .game-tile')).toHaveCount(4);
+  await sheet.getByRole('button', { name: 'Start' }).click();
+  await expect(sheet.locator('.game-timer')).toBeVisible();
+
+  const tiles = sheet.getByRole('group', { name: 'Numbers' });
+  const operators = sheet.getByRole('group', { name: 'Operators' });
+  // A wrong attempt first: the app says why and lets the player go on.
+  for (const value of puzzle.numbers) await tiles.getByRole('button', { name: String(value), exact: true }).first().click();
+  await expect(sheet.getByRole('button', { name: 'Check' })).toBeEnabled();
+  await sheet.getByRole('button', { name: 'Check' }).click();
+  await expect(sheet.getByRole('alert')).toBeVisible();
+  await sheet.getByRole('button', { name: 'Clear' }).click();
+
+  for (const token of solution.match(/\d+|[()+−×÷]/g) ?? []) {
+    if (/\d/.test(token)) await tiles.getByRole('button', { name: token, exact: true }).first().click();
+    else await operators.getByRole('button', { name: token, exact: true }).click();
+  }
+  await expect(sheet.locator('.game-expression em')).toHaveText('= 24');
+  await sheet.getByRole('button', { name: 'Check' }).click();
+
+  await expect(sheet.locator('.game-result-time')).toBeVisible();
+  await expect(sheet.getByText('Players solved')).toBeVisible();
+  await expect(sheet.locator('.game-histogram li.is-you')).toHaveCount(1);
+  const scan = await new AxeBuilder({ page }).include('.daily-game').analyze();
+  expect(
+    scan.violations
+      .filter(violation => violation.impact === 'critical' || violation.impact === 'serious')
+      .map(violation => violation.id)
+  ).toEqual([]);
+
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: /Game of the day/ })).toContainText('Solved in');
+});
