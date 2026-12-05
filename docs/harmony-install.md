@@ -70,7 +70,7 @@ HarmonyOS device. There is no self-signed path.
 
 ## Path A — DevEco automatic signing (recommended)
 
-1. Open `C:\Workspace\openjiuwenothers\DigitalMate` in DevEco Studio.
+1. Open `C:\Workspace\openjiuwen\DigitalMate` in DevEco Studio.
 2. Sign in with the Huawei ID that owns the AGC project.
 3. **File → Project Structure → Signing Configs**.
 4. Toggle **Automatically generate signature** (project product `default`).
@@ -105,3 +105,4 @@ Add the laptop UDID to the same profile when the 2-in-1 is connected
   account-free like the web app.
 - `app_config.json` is generated from `app_config.example.json` on first build.
 - `agconnect-services.json` is present and its client config validates.
+
