@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
   A2uiAction,
   Artifact,
@@ -26,6 +26,9 @@ import { I18nContext } from './i18n/I18nContext';
 import { HomeView } from './components/HomeView';
 import { ChatView } from './components/ChatView';
 import { DiscoveryView } from './components/DiscoveryView';
+import { SpaceView } from './components/SpaceView';
+import type { SpaceItem } from './lib/space';
+import { createSpaceItem, addSpaceRecord } from './lib/space';
 import { Composer } from './components/Composer';
 import { DetailsSheet } from './components/DetailsSheet';
 import { AttachmentSheet } from './components/AttachmentSheet';
@@ -57,7 +60,7 @@ import { A11yAnnouncer } from './components/A11yAnnouncer';
 import { hasLiveBackend, readAutoBackend, readLiveBackend, writeAutoBackend } from './lib/liveBackend';
 import { BottomNav, DetailView, HistorySheet, MemorySheet, MoreSheet, SettingsSheet, SkillsSheet, ArtifactsSheet, TaskShellSheet, Toast } from './components/Overlays';
 
-type Tab = 'chat' | 'discover';
+type Tab = 'chat' | 'space' | 'discover';
 type SheetName = 'history' | 'more' | 'skills' | 'settings' | 'memory' | 'artifacts' | 'tasks' | 'persona' | 'model' | 'project' | 'capabilities' | 'labs' | 'hive' | null;
 
 const defaultSettings: Settings = {
@@ -139,6 +142,7 @@ export default function App() {
   const [memory, setMemory] = usePersistentState<MemoryProfile>(STORAGE_KEYS.memoryProfile, seed.memoryProfile);
   const [artifacts, setArtifacts] = usePersistentState<Artifact[]>(STORAGE_KEYS.artifacts, []);
   const [tasks, setTasks] = usePersistentState<TaskRecord[]>(STORAGE_KEYS.tasks, []);
+  const [spaceItems, setSpaceItems] = usePersistentState<SpaceItem[]>(STORAGE_KEYS.space, []);
 
   const generation = useRef(0);
   const activeController = useRef<AbortController | null>(null);
@@ -1157,6 +1161,19 @@ export default function App() {
               }
             />
           )
+        ) : tab === 'space' ? (
+          <TopBar
+            left={
+              <div className="brand">
+                <BrandMark />
+                <div>
+                  <strong>{tr('Space', '空间')}</strong>
+                  <span>{tr('Long-running items · local', '长期事项 · 本地')}</span>
+                </div>
+              </div>
+            }
+            right={<IconButton icon="more" label={tr('More', '更多')} onClick={() => setSheet('more')} />}
+          />
         ) : (
           <TopBar
             left={
@@ -1184,7 +1201,7 @@ export default function App() {
           />
         )}
 
-        <main id="main-content" tabIndex={-1} ref={contentRef} className={`screen-content ${tab === 'chat' && home ? 'is-home' : ''} ${tab === 'discover' ? 'is-discovery' : ''}`}>
+        <main id="main-content" tabIndex={-1} ref={contentRef} className={`screen-content ${tab === 'chat' && home ? 'is-home' : ''} ${tab === 'discover' ? 'is-discovery' : ''} ${tab === 'space' ? 'is-space' : ''}`}>
           {tab === 'chat' ? (
             home ? (
               <HomeView
@@ -1218,7 +1235,7 @@ export default function App() {
                 onSaveArtifact={saveArtifact}
               />
             )
-          ) : (
+          ) : tab === 'discover' ? (
             <DiscoveryView
               cards={allCards}
               reactions={reactions}
@@ -1254,6 +1271,8 @@ export default function App() {
               onNotice={showToast}
               filterCards={(cards, filters) => discoveryTransport.filter(cards, filters)}
             />
+          ) : (
+            <SpaceView items={spaceItems} onChange={setSpaceItems} onNotice={showToast} />
           )}
         </main>
 
@@ -1593,3 +1612,4 @@ export default function App() {
     </I18nContext.Provider>
   );
 }
+

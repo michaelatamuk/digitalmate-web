@@ -124,7 +124,7 @@ export function Sheet({
   );
 }
 
-export function BottomNav({ tab, onTab }: { tab: 'chat' | 'discover'; onTab: (tab: 'chat' | 'discover') => void }) {
+export function BottomNav({ tab, onTab }: { tab: 'chat' | 'space' | 'discover'; onTab: (tab: 'chat' | 'space' | 'discover') => void }) {
   const { tr } = useI18n();
   return (
     <nav className={`bottom-nav ${tab === 'discover' ? 'is-glass' : ''}`} aria-label={tr('Main navigation', '主导航')}>
@@ -136,6 +136,15 @@ export function BottomNav({ tab, onTab }: { tab: 'chat' | 'discover'; onTab: (ta
       >
         <Icon name="chat" size={22} />
         <span>{tr('Chat', '对话')}</span>
+      </button>
+      <button
+        type="button"
+        className={`nav-item ${tab === 'space' ? 'is-active' : ''}`}
+        onClick={() => onTab('space')}
+        aria-current={tab === 'space' ? 'page' : undefined}
+      >
+        <Icon name="grid" size={22} />
+        <span>{tr('Space', '空间')}</span>
       </button>
       <button
         type="button"

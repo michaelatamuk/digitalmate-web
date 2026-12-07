@@ -16,6 +16,7 @@ export const STORAGE_KEYS = {
   memoryProfile: `${PREFIX}memoryProfile.v1`,
   artifacts: `${PREFIX}artifacts.v1`,
   tasks: `${PREFIX}tasks.v1`,
+  space: `${PREFIX}space.v1`,
   installed: `${PREFIX}installed.v1`,
   topicMigration: `${PREFIX}topicMigration.v1`,
   topicOrder: `${PREFIX}topicOrder.v1`,
