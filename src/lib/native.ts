@@ -46,7 +46,10 @@ export async function nativeNotification(title: string, body: string): Promise<b
         id: Math.floor(Date.now() % 2_000_000_000),
         title,
         body,
-        schedule: { at: new Date(Date.now() + 500) }
+        schedule: { at: new Date(Date.now() + 500) },
+        // An exact alarm would make the plugin open the "Alarms & reminders" settings screen on
+        // Android 12+ when that permission is not granted; half a second late does not matter here.
+        isExactNotification: false
       }
     ]
   });
