@@ -21,13 +21,14 @@ export function BeeBou({
   decorative = false
 }: BeeBouProps) {
   const { tr } = useI18n();
+  const base = import.meta.env.BASE_URL || '/';
   const source = working
     ? still
-      ? '/bee/bee-working-still.png'
-      : '/bee/bee-working.webp'
+      ? `${base}bee/bee-working-still.png`
+      : `${base}bee/bee-working.webp`
     : still
-      ? '/bee/bee-idle-still.png'
-      : '/bee/bee-idle.webp';
+      ? `${base}bee/bee-idle-still.png`
+      : `${base}bee/bee-idle.webp`;
 
   return (
     <span className={`bee ${className}`} style={{ width: size, height: size }}>
