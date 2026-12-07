@@ -6,6 +6,10 @@ import type { AnswerProblem, DailyStats } from '../domain/dailyGame';
 import { DailyGameClient, challengeLink } from '../transport/dailyGame';
 import type { ChallengeView, DailyGameSession } from '../transport/dailyGame';
 import { readStorage, writeStorage } from '../lib/storage';
+import { isNativeApp, requestNativeNotificationPermission } from '../lib/native';
+import { loadReminderPrefs, saveReminderPrefs, syncDailyGameSurfaces } from '../lib/dailyGameSurfaces';
+import { formatMinutes, parseMinutes } from '../domain/dailyGameReminders';
+import type { ReminderPrefs } from '../domain/dailyGameReminders';
 
 const CHALLENGE_NAME_KEY = 'digitalmate.web.v2.dailyGame.challengeName';
 
@@ -50,6 +54,79 @@ function Histogram({ stats, yourMs }: { stats: DailyStats; yourMs: number | null
         ))}
       </ol>
     </figure>
+  );
+}
+
+/** Opt-in daily reminders. Only in the app: a browser tab cannot schedule a notification. */
+function GameReminders({ nextPuzzleAt }: { nextPuzzleAt: number }) {
+  const { tr } = useI18n();
+  // Puzzles turn over at midnight China time; elsewhere, say when that is on this phone's clock.
+  const rollover = new Date(nextPuzzleAt);
+  const rolloverMinutes = rollover.getHours() * 60 + rollover.getMinutes();
+  const [prefs, setPrefs] = useState<ReminderPrefs>(() => loadReminderPrefs());
+  const [blocked, setBlocked] = useState(false);
+
+  const apply = async (next: ReminderPrefs) => {
+    const turningOn = (next.ready && !prefs.ready) || (next.streak && !prefs.streak);
+    if (turningOn && (await requestNativeNotificationPermission()) === false) {
+      setBlocked(true);
+      return;
+    }
+    setBlocked(false);
+    setPrefs(next);
+    saveReminderPrefs(next);
+    if (!(await syncDailyGameSurfaces(tr)) && (next.ready || next.streak)) setBlocked(true);
+  };
+  const time = (key: 'readyMinutes' | 'streakMinutes', value: string) => {
+    const minutes = parseMinutes(value);
+    if (minutes !== null) void apply({ ...prefs, [key]: minutes });
+  };
+
+  return (
+    <fieldset className="game-reminders">
+      <legend>{tr('Reminders', '提醒')}</legend>
+      <div className="game-reminder-row">
+        <label>
+          <input type="checkbox" checked={prefs.ready} onChange={event => void apply({ ...prefs, ready: event.target.checked })} />
+          {tr('Tell me when the new puzzle is out', '新题上线时提醒我')}
+        </label>
+        <input
+          type="time"
+          aria-label={tr('Daily reminder time', '每日提醒时间')}
+          value={formatMinutes(prefs.readyMinutes)}
+          disabled={!prefs.ready}
+          onChange={event => time('readyMinutes', event.target.value)}
+        />
+      </div>
+      <div className="game-reminder-row">
+        <label>
+          <input type="checkbox" checked={prefs.streak} onChange={event => void apply({ ...prefs, streak: event.target.checked })} />
+          {tr('Remind me if my streak is about to break', '连胜快断时提醒我')}
+        </label>
+        <input
+          type="time"
+          aria-label={tr('Streak reminder time', '连胜提醒时间')}
+          value={formatMinutes(prefs.streakMinutes)}
+          disabled={!prefs.streak}
+          onChange={event => time('streakMinutes', event.target.value)}
+        />
+      </div>
+      {blocked ? (
+        <p className="game-note" role="alert">
+          {tr('Notifications are off for DigitalMate. Turn them on in Android settings to get reminders.', 'DigitalMate 的通知已关闭。请在安卓设置中开启后再使用提醒。')}
+        </p>
+      ) : (
+        <p className="game-note">
+          {tr('Only on days you haven’t played yet. Stops by itself if you don’t open the app for a week.', '只在你还没玩的日子提醒。一周不打开应用就会自动停止。')}
+          {rolloverMinutes !== 0
+            ? tr(
+                ` A new puzzle starts at ${formatMinutes(rolloverMinutes)} your time, so set the streak reminder before then.`,
+                ` 新题在你当地时间 ${formatMinutes(rolloverMinutes)} 更新，连胜提醒请设在这之前。`
+              )
+            : null}
+        </p>
+      )}
+    </fieldset>
   );
 }
 
@@ -345,6 +422,7 @@ export function DailyGameSheet({
               {tr('Share', '分享')}
             </button>
           </div>
+          {isNativeApp() ? <GameReminders nextPuzzleAt={session.nextPuzzleAt - session.clockOffsetMs} /> : null}
         </div>
       </Sheet>
     );

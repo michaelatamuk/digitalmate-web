@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
   A2uiAction,
   Artifact,
@@ -45,8 +45,13 @@ import { DEFAULT_PERSONA, PERSONAS, DEFAULT_PROJECTS, personaById, personaName, 
 import type { CapabilityOption, ModelOption, PersonaId, ProjectOption } from './data/personas';
 import { CapabilitiesSheet, ModelSheet, PersonaSheet, ProjectSheet, modelLabel } from './components/ComposerSheets';
 import { LabsSheet } from './components/LabsSheet';
-import { DailyGameSheet } from './components/DailyGameSheet';
 import { CHALLENGE_PARAM, challengeCodeFrom, dailyGameHomeStatus } from './transport/dailyGame';
+
+// The game sheet and its reminder/widget glue load on demand, keeping them out of the startup
+// bundle. They are fetched once the app is idle so the service worker caches them for offline use.
+const DailyGameSheet = lazy(() => import('./components/DailyGameSheet').then(module => ({ default: module.DailyGameSheet })));
+const syncDailyGameSurfaces = (tr: (english: string, chinese: string) => string): Promise<unknown> =>
+  import('./lib/dailyGameSurfaces').then(module => module.syncDailyGameSurfaces(tr)).catch(() => undefined);
 import { HiveSheet } from './components/HiveSheet';
 import { WelcomeDeck } from './components/WelcomeDeck';
 import { speakText, stopSpeaking } from './lib/voice';
@@ -273,7 +278,27 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => onNativeNotificationTap(() => setSheet('tasks')), []);
+  useEffect(() => onNativeNotificationTap(route => setSheet(route === 'dailyGame' ? 'dailyGame' : 'tasks')), []);
+
+  useEffect(() => {
+    const prefetch = () => void import('./components/DailyGameSheet').catch(() => undefined);
+    const timer = window.setTimeout(prefetch, 2_500);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  // Game reminders and the streak widget follow the player's history; a resume after midnight
+  // (China time) or after a language change gets fresh ones.
+  useEffect(() => {
+    if (!isNativeApp()) return;
+    void syncDailyGameSurfaces(tr);
+    const listener = CapacitorApp.addListener('resume', () => {
+      setDailyGame(dailyGameHomeStatus());
+      void syncDailyGameSurfaces(tr);
+    });
+    return () => {
+      void listener.then(handle => handle.remove());
+    };
+  }, [tr]);
 
   // Hive keeps working while its sheet is closed; tell the user, and route a tap to the task.
   const sheetRef = useRef(sheet);
@@ -301,6 +326,8 @@ export default function App() {
       } else if (tab === 'chat') {
         setTab('chat');
         setHome(true);
+      } else if (tab === 'dailyGame') {
+        setSheet('dailyGame');
       }
     };
     void consumeLaunchTab().then(apply);
@@ -1415,15 +1442,20 @@ export default function App() {
         ) : null}
         {sheet === 'labs' ? <LabsSheet onClose={() => setSheet(null)} onNotice={showToast} /> : null}
         {sheet === 'dailyGame' ? (
-          <DailyGameSheet
-            onClose={() => {
-              setDailyGame(dailyGameHomeStatus());
-              setSheet(null);
-            }}
-            onShare={text => void shareText(text)}
-            onChanged={() => setDailyGame(dailyGameHomeStatus())}
-            challengeCode={challengeCode}
-          />
+          <Suspense fallback={null}>
+            <DailyGameSheet
+              onClose={() => {
+                setDailyGame(dailyGameHomeStatus());
+                setSheet(null);
+              }}
+              onShare={text => void shareText(text)}
+              onChanged={() => {
+                setDailyGame(dailyGameHomeStatus());
+                void syncDailyGameSurfaces(tr);
+              }}
+              challengeCode={challengeCode}
+            />
+          </Suspense>
         ) : null}
         {sheet === 'hive' && hiveEnabled ? <HiveSheet onClose={() => setSheet(null)} onNotice={showToast} /> : null}
         <A11yAnnouncer />

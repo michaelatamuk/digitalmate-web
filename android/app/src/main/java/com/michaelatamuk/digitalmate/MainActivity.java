@@ -8,6 +8,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(SharedTextPlugin.class);
+        registerPlugin(DailyGameWidgetPlugin.class);
         super.onCreate(savedInstanceState);
         handleShareIntent(getIntent());
     }

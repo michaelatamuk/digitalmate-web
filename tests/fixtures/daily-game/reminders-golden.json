@@ -1,0 +1,9242 @@
+{
+ "version": 1,
+ "source": "client/harmonyos/capabilities/daily_game/DailyGameReminders.ts",
+ "horizonDays": 7,
+ "histories": {
+  "empty": {},
+  "solvedYesterday": {
+   "2026-12-05": "S",
+   "2026-12-06": "S"
+  },
+  "solvedToday": {
+   "2026-12-05": "S",
+   "2026-12-06": "S",
+   "2026-12-07": "S"
+  },
+  "startedToday": {
+   "2026-12-06": "S",
+   "2026-12-07": "P"
+  },
+  "gaveUpToday": {
+   "2026-12-06": "S",
+   "2026-12-07": "G"
+  },
+  "gaveUpYesterday": {
+   "2026-12-05": "S",
+   "2026-12-06": "G"
+  },
+  "brokenStreak": {
+   "2026-12-03": "S",
+   "2026-12-04": "S"
+  },
+  "gapInStreak": {
+   "2026-12-02": "S",
+   "2026-12-04": "S",
+   "2026-12-05": "S",
+   "2026-12-06": "S"
+  }
+ },
+ "zones": {
+  "UTC+8": 8,
+  "UTC+1": 1,
+  "UTC-5": -5,
+  "UTC+13": 13
+ },
+ "plans": [
+  {
+   "history": "empty",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796605200000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796691600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796778000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796864400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796950800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797037200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797123600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "empty",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "empty",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796680800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796767200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796853600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796940000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797026400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797112800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797199200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "empty",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796691600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796778000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796864400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796950800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797037200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797123600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797210000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "empty",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "empty",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796680800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796767200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796853600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796940000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797026400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797112800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797199200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "empty",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796630400000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796716800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796803200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796889600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796976000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797062400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797148800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "empty",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "empty",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796619600000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796706000000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796792400000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796878800000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796965200000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797051600000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797138000000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "empty",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796716800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796803200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796889600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796976000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797062400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797148800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797235200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "empty",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "empty",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796706000000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796792400000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796878800000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796965200000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797051600000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797138000000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797224400000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "empty",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796652000000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796738400000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796824800000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796911200000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796997600000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797084000000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797170400000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "empty",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "empty",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796641200000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796727600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796814000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796900400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796986800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797073200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797159600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "empty",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796652000000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796738400000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796824800000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796911200000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796997600000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797084000000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797170400000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "empty",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "empty",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796727600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796814000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796900400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796986800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797073200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797159600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797246000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "empty",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796673600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796760000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796846400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796932800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797019200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797105600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797192000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "empty",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "empty",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796662800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796749200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796835600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796922000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797008400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797094800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797181200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "empty",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796673600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796760000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796846400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796932800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797019200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797105600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797192000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "empty",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "empty",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796662800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796749200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796835600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796922000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797008400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797094800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797181200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796605200000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796644800000,
+     "puzzleDate": "2026-12-07",
+     "streak": 2
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796691600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796778000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796864400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796950800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797037200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797123600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796653800000,
+     "puzzleDate": "2026-12-07",
+     "streak": 2
+    }
+   ]
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796680800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796767200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796853600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796940000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797026400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797112800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797199200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796691600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796778000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796864400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796950800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797037200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797123600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797210000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796653800000,
+     "puzzleDate": "2026-12-07",
+     "streak": 2
+    }
+   ]
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796680800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796767200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796853600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796940000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797026400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797112800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797199200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796630400000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796716800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796803200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796889600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796976000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797062400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797148800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796619600000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796706000000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796792400000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796878800000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796965200000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797051600000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797138000000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796716800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796803200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796889600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796976000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797062400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797148800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797235200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796706000000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796792400000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796878800000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796965200000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797051600000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797138000000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797224400000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796605200000,
+     "puzzleDate": "2026-12-07",
+     "streak": 2
+    },
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796652000000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796738400000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796824800000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796911200000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796997600000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797084000000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797170400000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796614200000,
+     "puzzleDate": "2026-12-07",
+     "streak": 2
+    }
+   ]
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796641200000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796727600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796814000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796900400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796986800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797073200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797159600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796652000000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796738400000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796824800000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796911200000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796997600000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797084000000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797170400000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796727600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796814000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796900400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796986800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797073200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797159600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797246000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796626800000,
+     "puzzleDate": "2026-12-07",
+     "streak": 2
+    },
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796673600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796760000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796846400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796932800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797019200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797105600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797192000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796635800000,
+     "puzzleDate": "2026-12-07",
+     "streak": 2
+    }
+   ]
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796662800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796749200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796835600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796922000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797008400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797094800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797181200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796673600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796760000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796846400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796932800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797019200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797105600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797192000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "solvedYesterday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796662800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796749200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796835600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796922000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797008400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797094800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797181200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796691600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796731200000,
+     "puzzleDate": "2026-12-08",
+     "streak": 3
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796778000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796864400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796950800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797037200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797123600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796740200000,
+     "puzzleDate": "2026-12-08",
+     "streak": 3
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796680800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796767200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796853600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796940000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797026400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797112800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797199200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796691600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796731200000,
+     "puzzleDate": "2026-12-08",
+     "streak": 3
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796778000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796864400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796950800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797037200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797123600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797210000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796740200000,
+     "puzzleDate": "2026-12-08",
+     "streak": 3
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796680800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796767200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796853600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796940000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797026400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797112800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797199200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796670000000,
+     "puzzleDate": "2026-12-08",
+     "streak": 3
+    },
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796716800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796803200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796889600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796976000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797062400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797148800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796679000000,
+     "puzzleDate": "2026-12-08",
+     "streak": 3
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796706000000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796792400000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796878800000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796965200000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797051600000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797138000000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796670000000,
+     "puzzleDate": "2026-12-08",
+     "streak": 3
+    },
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796716800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796803200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796889600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796976000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797062400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797148800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797235200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796679000000,
+     "puzzleDate": "2026-12-08",
+     "streak": 3
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796706000000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796792400000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796878800000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796965200000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797051600000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797138000000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797224400000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796691600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 3
+    },
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796738400000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796824800000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796911200000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796997600000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797084000000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797170400000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796700600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 3
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796727600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796814000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796900400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796986800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797073200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797159600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796691600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 3
+    },
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796738400000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796824800000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796911200000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796997600000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797084000000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797170400000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796700600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 3
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796727600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796814000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796900400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796986800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797073200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797159600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797246000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796673600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796713200000,
+     "puzzleDate": "2026-12-08",
+     "streak": 3
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796760000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796846400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796932800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797019200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797105600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797192000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796722200000,
+     "puzzleDate": "2026-12-08",
+     "streak": 3
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796662800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796749200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796835600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796922000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797008400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797094800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797181200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796673600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796713200000,
+     "puzzleDate": "2026-12-08",
+     "streak": 3
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796760000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796846400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796932800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797019200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797105600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797192000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796722200000,
+     "puzzleDate": "2026-12-08",
+     "streak": 3
+    }
+   ]
+  },
+  {
+   "history": "solvedToday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796662800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796749200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796835600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796922000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797008400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797094800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797181200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796644800000,
+     "puzzleDate": "2026-12-07",
+     "streak": 1
+    },
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796691600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796778000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796864400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796950800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797037200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797123600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796653800000,
+     "puzzleDate": "2026-12-07",
+     "streak": 1
+    }
+   ]
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796680800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796767200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796853600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796940000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797026400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797112800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797199200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796691600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796778000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796864400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796950800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797037200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797123600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797210000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796653800000,
+     "puzzleDate": "2026-12-07",
+     "streak": 1
+    }
+   ]
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796680800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796767200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796853600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796940000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797026400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797112800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797199200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796716800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796803200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796889600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796976000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797062400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797148800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796706000000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796792400000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796878800000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796965200000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797051600000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797138000000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796716800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796803200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796889600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796976000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797062400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797148800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797235200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796706000000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796792400000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796878800000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796965200000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797051600000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797138000000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797224400000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796605200000,
+     "puzzleDate": "2026-12-07",
+     "streak": 1
+    },
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796738400000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796824800000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796911200000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796997600000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797084000000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797170400000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796614200000,
+     "puzzleDate": "2026-12-07",
+     "streak": 1
+    }
+   ]
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796727600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796814000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796900400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796986800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797073200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797159600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796738400000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796824800000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796911200000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796997600000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797084000000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797170400000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796727600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796814000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796900400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796986800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797073200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797159600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797246000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796626800000,
+     "puzzleDate": "2026-12-07",
+     "streak": 1
+    },
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796673600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796760000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796846400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796932800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797019200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797105600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797192000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796635800000,
+     "puzzleDate": "2026-12-07",
+     "streak": 1
+    }
+   ]
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796662800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796749200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796835600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796922000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797008400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797094800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797181200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796673600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796760000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796846400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796932800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797019200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797105600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797192000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "startedToday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796662800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796749200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796835600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796922000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797008400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797094800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797181200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796691600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796778000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796864400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796950800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797037200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797123600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796680800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796767200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796853600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796940000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797026400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797112800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797199200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796691600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796778000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796864400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796950800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797037200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797123600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797210000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796680800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796767200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796853600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796940000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797026400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797112800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797199200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796716800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796803200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796889600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796976000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797062400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797148800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796706000000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796792400000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796878800000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796965200000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797051600000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797138000000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796716800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796803200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796889600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796976000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797062400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797148800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797235200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796706000000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796792400000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796878800000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796965200000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797051600000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797138000000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797224400000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796738400000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796824800000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796911200000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796997600000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797084000000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797170400000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796727600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796814000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796900400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796986800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797073200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797159600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796738400000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796824800000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796911200000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796997600000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797084000000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797170400000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796727600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796814000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796900400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796986800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797073200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797159600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797246000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796673600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796760000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796846400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796932800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797019200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797105600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797192000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796662800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796749200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796835600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796922000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797008400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797094800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797181200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796673600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796760000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796846400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796932800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797019200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797105600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797192000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "gaveUpToday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796662800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796749200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796835600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796922000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797008400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797094800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797181200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796605200000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796691600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796778000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796864400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796950800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797037200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797123600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796680800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796767200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796853600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796940000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797026400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797112800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797199200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796691600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796778000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796864400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796950800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797037200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797123600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797210000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796680800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796767200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796853600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796940000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797026400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797112800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797199200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796630400000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796716800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796803200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796889600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796976000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797062400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797148800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796619600000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796706000000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796792400000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796878800000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796965200000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797051600000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797138000000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796716800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796803200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796889600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796976000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797062400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797148800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797235200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796706000000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796792400000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796878800000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796965200000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797051600000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797138000000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797224400000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796652000000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796738400000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796824800000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796911200000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796997600000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797084000000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797170400000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796641200000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796727600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796814000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796900400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796986800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797073200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797159600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796652000000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796738400000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796824800000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796911200000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796997600000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797084000000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797170400000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796727600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796814000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796900400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796986800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797073200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797159600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797246000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796673600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796760000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796846400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796932800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797019200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797105600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797192000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796662800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796749200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796835600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796922000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797008400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797094800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797181200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796673600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796760000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796846400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796932800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797019200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797105600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797192000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "gaveUpYesterday",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796662800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796749200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796835600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796922000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797008400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797094800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797181200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796605200000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796691600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796778000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796864400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796950800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797037200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797123600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796680800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796767200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796853600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796940000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797026400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797112800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797199200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796691600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796778000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796864400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796950800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797037200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797123600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797210000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796680800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796767200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796853600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796940000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797026400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797112800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797199200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796630400000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796716800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796803200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796889600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796976000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797062400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797148800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796619600000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796706000000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796792400000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796878800000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796965200000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797051600000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797138000000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796716800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796803200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796889600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796976000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797062400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797148800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797235200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796706000000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796792400000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796878800000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796965200000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797051600000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797138000000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797224400000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796652000000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796738400000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796824800000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796911200000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796997600000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797084000000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797170400000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796641200000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796727600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796814000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796900400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796986800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797073200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797159600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796652000000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796738400000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796824800000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796911200000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796997600000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797084000000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797170400000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796727600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796814000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796900400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796986800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797073200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797159600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797246000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796673600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796760000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796846400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796932800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797019200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797105600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797192000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796662800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796749200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796835600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796922000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797008400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797094800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797181200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796673600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796760000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796846400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796932800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797019200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797105600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797192000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "brokenStreak",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796662800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796749200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796835600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796922000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797008400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797094800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797181200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796605200000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796644800000,
+     "puzzleDate": "2026-12-07",
+     "streak": 3
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796691600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796778000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796864400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796950800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797037200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797123600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796653800000,
+     "puzzleDate": "2026-12-07",
+     "streak": 3
+    }
+   ]
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC+8",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796680800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796767200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796853600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796940000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797026400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797112800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797199200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796691600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796778000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796864400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796950800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797037200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797123600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797210000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796653800000,
+     "puzzleDate": "2026-12-07",
+     "streak": 3
+    }
+   ]
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC+8",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796680800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796767200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796853600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796940000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797026400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797112800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797199200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796630400000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796716800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796803200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796889600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796976000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797062400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797148800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC+1",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796619600000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796706000000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796792400000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796878800000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796965200000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797051600000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797138000000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796716800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796803200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796889600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796976000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797062400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797148800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797235200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC+1",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796706000000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796792400000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796878800000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796965200000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797051600000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797138000000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797224400000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796605200000,
+     "puzzleDate": "2026-12-07",
+     "streak": 3
+    },
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796652000000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796738400000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796824800000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796911200000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796997600000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797084000000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797170400000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796614200000,
+     "puzzleDate": "2026-12-07",
+     "streak": 3
+    }
+   ]
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC-5",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796641200000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796727600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796814000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796900400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796986800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797073200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797159600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796652000000,
+     "puzzleDate": "2026-12-07",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796738400000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796824800000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796911200000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1796997600000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797084000000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797170400000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC-5",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796727600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796814000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796900400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796986800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797073200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797159600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797246000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796626800000,
+     "puzzleDate": "2026-12-07",
+     "streak": 3
+    },
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796673600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796760000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796846400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796932800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797019200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797105600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797192000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": [
+    {
+     "id": 24200,
+     "kind": "streak",
+     "at": 1796635800000,
+     "puzzleDate": "2026-12-07",
+     "streak": 3
+    }
+   ]
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC+13",
+   "now": "2026-12-07T00:30:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796662800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796749200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796835600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796922000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797008400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797094800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797181200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 540,
+    "streak": true,
+    "streakMinutes": 1200
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796673600000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796760000000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796846400000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796932800000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797019200000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797105600000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797192000000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": false,
+    "readyMinutes": 420,
+    "streak": true,
+    "streakMinutes": 1350
+   },
+   "expected": []
+  },
+  {
+   "history": "gapInStreak",
+   "zone": "UTC+13",
+   "now": "2026-12-07T13:00:00Z",
+   "prefs": {
+    "ready": true,
+    "readyMinutes": 360,
+    "streak": false,
+    "streakMinutes": 1260
+   },
+   "expected": [
+    {
+     "id": 24100,
+     "kind": "ready",
+     "at": 1796662800000,
+     "puzzleDate": "2026-12-08",
+     "streak": 0
+    },
+    {
+     "id": 24101,
+     "kind": "ready",
+     "at": 1796749200000,
+     "puzzleDate": "2026-12-09",
+     "streak": 0
+    },
+    {
+     "id": 24102,
+     "kind": "ready",
+     "at": 1796835600000,
+     "puzzleDate": "2026-12-10",
+     "streak": 0
+    },
+    {
+     "id": 24103,
+     "kind": "ready",
+     "at": 1796922000000,
+     "puzzleDate": "2026-12-11",
+     "streak": 0
+    },
+    {
+     "id": 24104,
+     "kind": "ready",
+     "at": 1797008400000,
+     "puzzleDate": "2026-12-12",
+     "streak": 0
+    },
+    {
+     "id": 24105,
+     "kind": "ready",
+     "at": 1797094800000,
+     "puzzleDate": "2026-12-13",
+     "streak": 0
+    },
+    {
+     "id": 24106,
+     "kind": "ready",
+     "at": 1797181200000,
+     "puzzleDate": "2026-12-14",
+     "streak": 0
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "history": "empty",
+   "today": "2026-12-06",
+   "state": {
+    "lastSolvedDate": "",
+    "streak": 0,
+    "lastFinishedDate": "",
+    "lastFinishedGaveUp": false
+   },
+   "expected": {
+    "status": "ready",
+    "streak": 0
+   }
+  },
+  {
+   "history": "empty",
+   "today": "2026-12-07",
+   "state": {
+    "lastSolvedDate": "",
+    "streak": 0,
+    "lastFinishedDate": "",
+    "lastFinishedGaveUp": false
+   },
+   "expected": {
+    "status": "ready",
+    "streak": 0
+   }
+  },
+  {
+   "history": "empty",
+   "today": "2026-12-08",
+   "state": {
+    "lastSolvedDate": "",
+    "streak": 0,
+    "lastFinishedDate": "",
+    "lastFinishedGaveUp": false
+   },
+   "expected": {
+    "status": "ready",
+    "streak": 0
+   }
+  },
+  {
+   "history": "solvedYesterday",
+   "today": "2026-12-06",
+   "state": {
+    "lastSolvedDate": "2026-12-06",
+    "streak": 2,
+    "lastFinishedDate": "2026-12-06",
+    "lastFinishedGaveUp": false
+   },
+   "expected": {
+    "status": "solved",
+    "streak": 2
+   }
+  },
+  {
+   "history": "solvedYesterday",
+   "today": "2026-12-07",
+   "state": {
+    "lastSolvedDate": "2026-12-06",
+    "streak": 2,
+    "lastFinishedDate": "2026-12-06",
+    "lastFinishedGaveUp": false
+   },
+   "expected": {
+    "status": "at-risk",
+    "streak": 2
+   }
+  },
+  {
+   "history": "solvedYesterday",
+   "today": "2026-12-08",
+   "state": {
+    "lastSolvedDate": "2026-12-06",
+    "streak": 2,
+    "lastFinishedDate": "2026-12-06",
+    "lastFinishedGaveUp": false
+   },
+   "expected": {
+    "status": "ready",
+    "streak": 0
+   }
+  },
+  {
+   "history": "solvedToday",
+   "today": "2026-12-06",
+   "state": {
+    "lastSolvedDate": "2026-12-07",
+    "streak": 3,
+    "lastFinishedDate": "2026-12-07",
+    "lastFinishedGaveUp": false
+   },
+   "expected": {
+    "status": "ready",
+    "streak": 0
+   }
+  },
+  {
+   "history": "solvedToday",
+   "today": "2026-12-07",
+   "state": {
+    "lastSolvedDate": "2026-12-07",
+    "streak": 3,
+    "lastFinishedDate": "2026-12-07",
+    "lastFinishedGaveUp": false
+   },
+   "expected": {
+    "status": "solved",
+    "streak": 3
+   }
+  },
+  {
+   "history": "solvedToday",
+   "today": "2026-12-08",
+   "state": {
+    "lastSolvedDate": "2026-12-07",
+    "streak": 3,
+    "lastFinishedDate": "2026-12-07",
+    "lastFinishedGaveUp": false
+   },
+   "expected": {
+    "status": "at-risk",
+    "streak": 3
+   }
+  },
+  {
+   "history": "startedToday",
+   "today": "2026-12-06",
+   "state": {
+    "lastSolvedDate": "2026-12-06",
+    "streak": 1,
+    "lastFinishedDate": "2026-12-06",
+    "lastFinishedGaveUp": false
+   },
+   "expected": {
+    "status": "solved",
+    "streak": 1
+   }
+  },
+  {
+   "history": "startedToday",
+   "today": "2026-12-07",
+   "state": {
+    "lastSolvedDate": "2026-12-06",
+    "streak": 1,
+    "lastFinishedDate": "2026-12-06",
+    "lastFinishedGaveUp": false
+   },
+   "expected": {
+    "status": "at-risk",
+    "streak": 1
+   }
+  },
+  {
+   "history": "startedToday",
+   "today": "2026-12-08",
+   "state": {
+    "lastSolvedDate": "2026-12-06",
+    "streak": 1,
+    "lastFinishedDate": "2026-12-06",
+    "lastFinishedGaveUp": false
+   },
+   "expected": {
+    "status": "ready",
+    "streak": 0
+   }
+  },
+  {
+   "history": "gaveUpToday",
+   "today": "2026-12-06",
+   "state": {
+    "lastSolvedDate": "2026-12-06",
+    "streak": 1,
+    "lastFinishedDate": "2026-12-07",
+    "lastFinishedGaveUp": true
+   },
+   "expected": {
+    "status": "solved",
+    "streak": 1
+   }
+  },
+  {
+   "history": "gaveUpToday",
+   "today": "2026-12-07",
+   "state": {
+    "lastSolvedDate": "2026-12-06",
+    "streak": 1,
+    "lastFinishedDate": "2026-12-07",
+    "lastFinishedGaveUp": true
+   },
+   "expected": {
+    "status": "gave-up",
+    "streak": 0
+   }
+  },
+  {
+   "history": "gaveUpToday",
+   "today": "2026-12-08",
+   "state": {
+    "lastSolvedDate": "2026-12-06",
+    "streak": 1,
+    "lastFinishedDate": "2026-12-07",
+    "lastFinishedGaveUp": true
+   },
+   "expected": {
+    "status": "ready",
+    "streak": 0
+   }
+  },
+  {
+   "history": "gaveUpYesterday",
+   "today": "2026-12-06",
+   "state": {
+    "lastSolvedDate": "2026-12-05",
+    "streak": 1,
+    "lastFinishedDate": "2026-12-06",
+    "lastFinishedGaveUp": true
+   },
+   "expected": {
+    "status": "gave-up",
+    "streak": 0
+   }
+  },
+  {
+   "history": "gaveUpYesterday",
+   "today": "2026-12-07",
+   "state": {
+    "lastSolvedDate": "2026-12-05",
+    "streak": 1,
+    "lastFinishedDate": "2026-12-06",
+    "lastFinishedGaveUp": true
+   },
+   "expected": {
+    "status": "ready",
+    "streak": 0
+   }
+  },
+  {
+   "history": "gaveUpYesterday",
+   "today": "2026-12-08",
+   "state": {
+    "lastSolvedDate": "2026-12-05",
+    "streak": 1,
+    "lastFinishedDate": "2026-12-06",
+    "lastFinishedGaveUp": true
+   },
+   "expected": {
+    "status": "ready",
+    "streak": 0
+   }
+  },
+  {
+   "history": "brokenStreak",
+   "today": "2026-12-06",
+   "state": {
+    "lastSolvedDate": "2026-12-04",
+    "streak": 2,
+    "lastFinishedDate": "2026-12-04",
+    "lastFinishedGaveUp": false
+   },
+   "expected": {
+    "status": "ready",
+    "streak": 0
+   }
+  },
+  {
+   "history": "brokenStreak",
+   "today": "2026-12-07",
+   "state": {
+    "lastSolvedDate": "2026-12-04",
+    "streak": 2,
+    "lastFinishedDate": "2026-12-04",
+    "lastFinishedGaveUp": false
+   },
+   "expected": {
+    "status": "ready",
+    "streak": 0
+   }
+  },
+  {
+   "history": "brokenStreak",
+   "today": "2026-12-08",
+   "state": {
+    "lastSolvedDate": "2026-12-04",
+    "streak": 2,
+    "lastFinishedDate": "2026-12-04",
+    "lastFinishedGaveUp": false
+   },
+   "expected": {
+    "status": "ready",
+    "streak": 0
+   }
+  },
+  {
+   "history": "gapInStreak",
+   "today": "2026-12-06",
+   "state": {
+    "lastSolvedDate": "2026-12-06",
+    "streak": 3,
+    "lastFinishedDate": "2026-12-06",
+    "lastFinishedGaveUp": false
+   },
+   "expected": {
+    "status": "solved",
+    "streak": 3
+   }
+  },
+  {
+   "history": "gapInStreak",
+   "today": "2026-12-07",
+   "state": {
+    "lastSolvedDate": "2026-12-06",
+    "streak": 3,
+    "lastFinishedDate": "2026-12-06",
+    "lastFinishedGaveUp": false
+   },
+   "expected": {
+    "status": "at-risk",
+    "streak": 3
+   }
+  },
+  {
+   "history": "gapInStreak",
+   "today": "2026-12-08",
+   "state": {
+    "lastSolvedDate": "2026-12-06",
+    "streak": 3,
+    "lastFinishedDate": "2026-12-06",
+    "lastFinishedGaveUp": false
+   },
+   "expected": {
+    "status": "ready",
+    "streak": 0
+   }
+  }
+ ]
+}

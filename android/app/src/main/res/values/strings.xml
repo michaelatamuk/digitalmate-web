@@ -7,6 +7,9 @@
     <string name="widget_title">DigitalMate</string>
     <string name="widget_body">Local chats · no account</string>
     <string name="widget_refresh">↻ Refresh</string>
+    <string name="game_widget_title">24 of the day</string>
+    <string name="game_widget_ready">Today’s puzzle is ready</string>
+    <string name="game_widget_description">Your 24 streak and whether today’s puzzle is done</string>
     <string name="shortcut_new_chat">New chat</string>
     <string name="shortcut_discover">Discover</string>
     <string name="shortcut_new_chat_short">Chat</string>

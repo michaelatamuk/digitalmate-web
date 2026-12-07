@@ -7753,6 +7753,43 @@ button.game-tile:disabled {
   margin-top: 10px;
 }
 
+.game-reminders {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.game-reminders legend {
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.game-reminder-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.game-reminder-row label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.game-reminder-row input[type='time'] {
+  flex: 0 0 8.5em;
+  min-height: 36px;
+  font: inherit;
+}
+
 .game-challenge-banner {
   margin: 0;
   padding: 10px 12px;
