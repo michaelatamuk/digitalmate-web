@@ -7753,41 +7753,49 @@ button.game-tile:disabled {
   margin-top: 10px;
 }
 
-.game-reminders {
-  display: grid;
-  gap: 8px;
+.game-reminders-box {
   margin: 0;
-  padding: 10px 12px;
+  padding: 4px 12px 10px;
   border: 1px solid var(--line);
   border-radius: 12px;
 }
 
-.game-reminders legend {
+.game-reminders-box legend {
   padding: 0 4px;
   color: var(--muted);
   font-size: 12px;
   font-weight: 600;
 }
 
-.game-reminder-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 13px;
-}
-
-.game-reminder-row label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
+.game-reminder-row > div {
+  flex: 1;
+  min-width: 0;
 }
 
 .game-reminder-row input[type='time'] {
-  flex: 0 0 8.5em;
-  min-height: 36px;
+  flex: 0 0 7.5em;
+  min-height: 32px;
   font: inherit;
+}
+
+.game-reminder-row input[type='time']:disabled {
+  opacity: 0.45;
+}
+
+.game-reminders .game-note {
+  margin-top: 6px;
+}
+
+/* In Settings, match the surrounding toggle rows. */
+.settings-group .game-reminder-row input[type='time'] {
+  flex-basis: 7em;
+  min-height: 28px;
+  font-size: 10px;
+}
+
+.settings-group .game-reminders .game-note {
+  font-size: 8.5px;
+  line-height: 1.45;
 }
 
 .game-challenge-banner {

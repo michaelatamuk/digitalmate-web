@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { FeedCard, Language, MemoryProfile, Message, Reaction, Settings, Skill, Artifact, TaskRecord } from '../types';
 import { Icon } from './Icons';
 import { BeeBou } from './BeeBou';
@@ -10,7 +10,7 @@ import { artifactDownloadContent, artifactFilename, artifactSlides } from '../li
 import { parseMemoryProfile } from '../lib/memoryProfile';
 import { coverForCard, fallbackCoverForCard } from '../lib/covers';
 import { cardKind } from '../lib/discoveryExperience';
-import { requestNativeNotificationPermission } from '../lib/native';
+import { isNativeApp, requestNativeNotificationPermission } from '../lib/native';
 import { normalizeBackendUrl, readLiveBackend, writeAutoBackend, writeLiveBackend } from '../lib/liveBackend';
 import { resetSharedHiveTransport } from '../transport/hiveBridge';
 import {
@@ -508,6 +508,9 @@ export function SkillsSheet({
     </Sheet>
   );
 }
+
+// Loaded on demand so the reminder planner stays out of the startup bundle.
+const GameReminders = lazy(() => import('./GameReminders').then(module => ({ default: module.GameReminders })));
 
 function Toggle({
   label,
@@ -1245,6 +1248,15 @@ export function SettingsSheet({
           onChange={value => onChange({ ...settings, speakReplies: value })}
         />
       </div>
+
+      {isNativeApp() ? (
+        <div className="settings-group">
+          <span className="settings-label">{tr('Game of the day', '每日一题')}</span>
+          <Suspense fallback={null}>
+            <GameReminders />
+          </Suspense>
+        </div>
+      ) : null}
 
       <div className="settings-group">
         <span className="settings-label">{tr('Diagnostics', '诊断')}</span>
