@@ -135,7 +135,7 @@ completed without a real service, but their UI/fallbacks can be built locally.
 
 - [x] Hold-to-talk voice input with level meter, cancel and transcript editing (M)
 - [x] Web Speech API fallback where supported (S)
-- [ ] Android native speech-recognition plugin and microphone permission (M)
+- [x] Android native speech-recognition plugin and microphone permission (M)
 - [x] Voice topic editing on Discover (“more robotics and open source”) (M)
 - [x] Text-to-speech for assistant replies with stop/rate controls (S)
 - [x] Podcast/audio playback from RSS enclosures (S)
@@ -184,7 +184,7 @@ completed without a real service, but their UI/fallbacks can be built locally.
 
 ### 6.7 Android/native additions
 
-- [ ] Android speech recognition + TTS integration (M)
+- [ ] Android speech recognition + TTS integration (M) — recognition done (`NativeSpeechPlugin`); TTS still uses the WebView
 - [ ] MapLibre/Google Maps integration for food and ride demos (M)
 - [ ] APK update check, download and `REQUEST_INSTALL_PACKAGES` flow (M)
 - [x] Native splash screen matching the web splash (S)

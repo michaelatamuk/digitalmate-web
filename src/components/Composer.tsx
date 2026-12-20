@@ -83,7 +83,16 @@ export function Composer({
         }
       },
       onError: error => {
-        if (error !== 'aborted' && error !== 'no-speech') {
+        if (error === 'aborted' || error === 'no-speech') return;
+        if (error === 'not-allowed' || error === 'service-not-allowed') {
+          onNotice?.(tr('Voice input needs microphone access. Allow it in the app settings.', '语音输入需要麦克风权限，请在应用设置中允许。'));
+        } else if (error === 'unavailable') {
+          onNotice?.(tr('This device has no speech recognition service. Use the keyboard.', '此设备没有语音识别服务，请使用键盘。'));
+        } else if (error === 'language-not-supported') {
+          onNotice?.(tr('Speech recognition does not support this language on this device.', '此设备的语音识别不支持当前语言。'));
+        } else if (error === 'network') {
+          onNotice?.(tr('Voice input needs a network connection.', '语音输入需要网络连接。'));
+        } else {
           onNotice?.(tr(`Voice input failed: ${error}`, `语音输入失败：${error}`));
         }
       },

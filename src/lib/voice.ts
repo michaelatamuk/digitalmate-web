@@ -1,4 +1,6 @@
 import type { Language } from '../types';
+import { hasNativeSpeech, NativeSpeech } from './native';
+import { startNativeVoice } from './nativeVoice';
 
 interface SpeechResultLike {
   isFinal: boolean;
@@ -34,7 +36,11 @@ function recognitionConstructor(): RecognitionConstructor | null {
 }
 
 export function isVoiceRecognitionSupported(): boolean {
-  return recognitionConstructor() !== null;
+  return hasNativeSpeech() || recognitionConstructor() !== null;
+}
+
+export function speechLocale(lang: Language): string {
+  return lang === 'zh' ? 'zh-CN' : 'en-US';
 }
 
 export interface VoiceSession {
@@ -48,11 +54,14 @@ export function startVoiceRecognition(options: {
   onError?: (message: string) => void;
   onEnd?: () => void;
 }): VoiceSession | null {
+  // The Android WebView exposes webkitSpeechRecognition but it never works there; use the plugin.
+  if (hasNativeSpeech()) return startNativeVoice(NativeSpeech, { ...options, lang: speechLocale(options.lang) });
+
   const Constructor = recognitionConstructor();
   if (!Constructor) return null;
 
   const recognition = new Constructor();
-  recognition.lang = options.lang === 'zh' ? 'zh-CN' : 'en-US';
+  recognition.lang = speechLocale(options.lang);
   recognition.continuous = true;
   recognition.interimResults = true;
 

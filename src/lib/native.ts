@@ -2,6 +2,7 @@ import { Capacitor, registerPlugin } from '@capacitor/core';
 import { Share } from '@capacitor/share';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { StatusBar, Style } from '@capacitor/status-bar';
+import type { NativeSpeechPlugin } from './nativeVoice';
 
 export function isNativeApp(): boolean {
   return Capacitor.isNativePlatform();
@@ -51,6 +52,13 @@ export async function nativeNotification(title: string, body: string): Promise<b
   });
   return true;
 }
+
+/** The Android WebView has no Web Speech recognition, so the app uses its own plugin there. */
+export function hasNativeSpeech(): boolean {
+  return Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
+}
+
+export const NativeSpeech = registerPlugin<NativeSpeechPlugin>('NativeSpeech');
 
 const SharedText = registerPlugin<{ getSharedText: () => Promise<{ text: string }> }>('SharedText');
 
