@@ -32,9 +32,11 @@ time and is not stored in this repository.
 
 The offline speech model (sherpa-onnx-streaming-zipformer-small-bilingual-
 zh-en-2023-02-16, published by the k2-fsa project) is not stored in this
-repository and is not bundled in the app; the app downloads it on request.
-Its licence has not yet been confirmed by its authors. Do not publish the
-model files or a build that downloads them until it has been confirmed.
+repository and is not bundled in the app. Builds have no address to download
+it from unless one is supplied at build time for team-only use (see
+docs/android-offline-speech.md). Its licence has not yet been confirmed by its
+authors. Do not publish the model files, or a build that downloads them, until
+it has been confirmed.
 
 This project is not affiliated with or endorsed by the DigitalMate
 maintainers, openJiuwen, or Huawei.

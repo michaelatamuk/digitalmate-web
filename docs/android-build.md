@@ -41,6 +41,8 @@ CI also builds a debug APK in `.github/workflows/android.yml` and uploads it as
 - sharing: native share sheet through `@capacitor/share`
 - notifications: local notifications through `@capacitor/local-notifications`
 - home-screen widget: static launcher widget in `DigitalMateWidget.java`
+- voice input: the phone's speech service through `NativeSpeechPlugin.java`; phones without one
+  can use an offline recognizer, set up per team (see [android-offline-speech.md](android-offline-speech.md))
 - PWA service worker: not needed inside the native WebView
 
 ## RSS and Orbit on Android

@@ -123,6 +123,16 @@ describe('native voice session', () => {
     expect(plugin.calls).toEqual([]);
   });
 
+  it('does not offer a download when the build has no model address', async () => {
+    const plugin = new FakeSpeech();
+    plugin.isAvailable = false;
+    plugin.model = 'unconfigured';
+    const { log, options } = record();
+    startNativeVoice(plugin, options);
+    await settle();
+    expect(log).toEqual(['error:unavailable', 'end']);
+  });
+
   it('reports a device without a speech service', async () => {
     const plugin = new FakeSpeech();
     plugin.isAvailable = false;

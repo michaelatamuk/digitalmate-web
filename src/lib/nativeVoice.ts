@@ -19,12 +19,13 @@ export interface SpeechModelProgress {
 
 /**
  * `model` is the offline (sherpa-onnx) model: used only when the phone has no speech service.
- * "unsupported" means this build has no offline engine for the phone (for example 32-bit).
+ * "missing" means this build can download it; "unconfigured" means it has no address to download
+ * from (public builds); "unsupported" means no offline engine for the phone (for example 32-bit).
  */
 export interface NativeSpeechAvailability {
   available: boolean;
   engine?: 'system' | 'offline' | 'none';
-  model?: 'installed' | 'missing' | 'unsupported';
+  model?: 'installed' | 'missing' | 'unconfigured' | 'unsupported';
   modelBytes?: number;
 }
 

@@ -321,6 +321,7 @@ docs/
   roadmap.md              mock â†’ protocol â†’ real backend â†’ Android
   android.md              PWA-first / Capacitor-later decision
   android-build.md        APK build, widget, sharing and signing
+  android-offline-speech.md  offline voice input for phones without a speech service (team setup)
   threat-model.md         local-first assets, boundaries and mitigations
   operations.md           deployment, env config, origin checks and token rotation
   accessibility.md        automated coverage and screen-reader checklist

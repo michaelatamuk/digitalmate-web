@@ -10,8 +10,10 @@ android {
         versionCode 8
         versionName "0.5.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-        // Where the offline speech model is downloaded from. Override with -PspeechModelBaseUrl=...
-        buildConfigField "String", "SPEECH_MODEL_BASE_URL", "\"${project.findProperty('speechModelBaseUrl') ?: 'https://github.com/michaelatamuk/digitalmate-web/releases/download/speech-model-zh-en-small-2023-02-16/'}\""
+        // Where the offline speech model is downloaded from. Empty by default: the model's licence
+        // is unconfirmed, so a public build must never fetch it. Team builds pass their own,
+        // team-only address: -PspeechModelBaseUrl=https://.../ (see docs/android-offline-speech.md).
+        buildConfigField "String", "SPEECH_MODEL_BASE_URL", "\"${project.findProperty('speechModelBaseUrl') ?: ''}\""
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61

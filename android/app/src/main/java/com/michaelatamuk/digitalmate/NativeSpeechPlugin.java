@@ -2,6 +2,7 @@ package com.michaelatamuk.digitalmate;
 
 import android.Manifest;
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
 import android.os.Bundle;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
@@ -28,6 +29,10 @@ import java.util.ArrayList;
  * {session, type: "error", error} | {session, type: "end"}. Model download progress
  * ("speechModel"): {received, total}. Error codes reuse the Web Speech names where one exists;
  * "model-missing" means the offline model must be downloaded first.
+ *
+ * The model can only be downloaded when the build was given an address
+ * (-PspeechModelBaseUrl). Public builds have none, so they never fetch it; debug builds can
+ * still use a copy pushed with adb. See docs/android-offline-speech.md.
  */
 @CapacitorPlugin(
     name = "NativeSpeech",
@@ -97,6 +102,11 @@ public class NativeSpeechPlugin extends Plugin {
             call.reject("Offline speech is not available on this device", "unsupported");
             return;
         }
+        String baseUrl = modelBaseUrl();
+        if (baseUrl.isEmpty()) {
+            call.reject("This build has no address for the offline speech model", "download-disabled");
+            return;
+        }
         synchronized (this) {
             if (downloading) {
                 call.reject("The speech model is already downloading", "busy");
@@ -107,7 +117,7 @@ public class NativeSpeechPlugin extends Plugin {
         new Thread(() -> {
             long[] lastSent = { -1 };
             try {
-                SpeechModel.download(getContext(), BuildConfig.SPEECH_MODEL_BASE_URL, (received, total) -> {
+                SpeechModel.download(getContext(), baseUrl, (received, total) -> {
                     // About one event per megabyte is plenty for a progress line.
                     if (received == total || received - lastSent[0] >= 1 << 20) {
                         lastSent[0] = received;
@@ -142,10 +152,23 @@ public class NativeSpeechPlugin extends Plugin {
         super.handleOnDestroy();
     }
 
+    /**
+     * "installed": ready. "missing": downloadable from this build's address. "unconfigured": this
+     * build has no address (the public default). "unsupported": no offline engine for this phone.
+     */
     private String modelState() {
         if (!OfflineSpeech.supported()) return "unsupported";
         if (SpeechModel.isInstalled(getContext()) || SpeechModel.importDebugCopy(getContext())) return "installed";
-        return "missing";
+        return modelBaseUrl().isEmpty() ? "unconfigured" : "missing";
+    }
+
+    /** The build's model address, or "" when it has none. Plain http only in debug builds. */
+    private String modelBaseUrl() {
+        String url = BuildConfig.SPEECH_MODEL_BASE_URL == null ? "" : BuildConfig.SPEECH_MODEL_BASE_URL.trim();
+        if (url.isEmpty()) return "";
+        boolean debug = (getContext().getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        if (!url.startsWith("https://") && !(debug && url.startsWith("http://"))) return "";
+        return url.endsWith("/") ? url : url + "/";
     }
 
     private void begin(PluginCall call) {
