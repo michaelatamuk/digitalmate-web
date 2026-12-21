@@ -1,6 +1,7 @@
 import type { Language } from '../types';
 import { hasNativeSpeech, NativeSpeech } from './native';
-import { startNativeVoice } from './nativeVoice';
+import { downloadNativeSpeechModel, startNativeVoice } from './nativeVoice';
+import type { SpeechModelProgress } from './nativeVoice';
 
 interface SpeechResultLike {
   isFinal: boolean;
@@ -37,6 +38,12 @@ function recognitionConstructor(): RecognitionConstructor | null {
 
 export function isVoiceRecognitionSupported(): boolean {
   return hasNativeSpeech() || recognitionConstructor() !== null;
+}
+
+/** Android only: fetch the offline speech model the first time a phone without a speech service needs it. */
+export function downloadSpeechModel(onProgress?: (progress: SpeechModelProgress) => void): Promise<void> {
+  if (!hasNativeSpeech()) return Promise.reject(new Error('Offline speech is only in the Android app'));
+  return downloadNativeSpeechModel(NativeSpeech, onProgress);
 }
 
 export function speechLocale(lang: Language): string {

@@ -136,6 +136,7 @@ completed without a real service, but their UI/fallbacks can be built locally.
 - [x] Hold-to-talk voice input with level meter, cancel and transcript editing (M)
 - [x] Web Speech API fallback where supported (S)
 - [x] Android native speech-recognition plugin and microphone permission (M)
+- [ ] Offline speech for phones without a speech service: sherpa-onnx engine and one-time model download built; blocked on the model's licence and on hosting the model files (M)
 - [x] Voice topic editing on Discover (“more robotics and open source”) (M)
 - [x] Text-to-speech for assistant replies with stop/rate controls (S)
 - [x] Podcast/audio playback from RSS enclosures (S)

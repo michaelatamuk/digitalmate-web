@@ -1,19 +1,34 @@
 import { describe, expect, it } from 'vitest';
 import type { PluginListenerHandle } from '@capacitor/core';
-import { startNativeVoice } from '../src/lib/nativeVoice';
-import type { NativeSpeechEvent, NativeSpeechPlugin } from '../src/lib/nativeVoice';
+import { downloadNativeSpeechModel, startNativeVoice } from '../src/lib/nativeVoice';
+import type {
+  NativeSpeechAvailability,
+  NativeSpeechEvent,
+  NativeSpeechPlugin,
+  SpeechModelProgress
+} from '../src/lib/nativeVoice';
 
 class FakeSpeech implements NativeSpeechPlugin {
   listener: ((event: NativeSpeechEvent) => void) | null = null;
   calls: string[] = [];
   isAvailable = true;
+  model: NativeSpeechAvailability['model'] = 'installed';
+  modelListener: ((event: SpeechModelProgress) => void) | null = null;
+  downloadSteps: SpeechModelProgress[] = [];
+  downloadError: { code: string } | null = null;
   startError: { code: string } | null = null;
   nextSession = 7;
   removed = 0;
   emitDuringStart: NativeSpeechEvent[] = [];
 
-  async available() {
-    return { available: this.isAvailable };
+  async available(): Promise<NativeSpeechAvailability> {
+    return { available: this.isAvailable, model: this.model };
+  }
+
+  async downloadModel() {
+    this.calls.push('download');
+    this.downloadSteps.forEach(step => this.modelListener?.(step));
+    if (this.downloadError) throw this.downloadError;
   }
 
   async start(options: { lang: string }) {
@@ -31,10 +46,14 @@ class FakeSpeech implements NativeSpeechPlugin {
     this.calls.push('cancel');
   }
 
-  async addListener(_event: 'speech', listener: (event: NativeSpeechEvent) => void): Promise<PluginListenerHandle> {
-    this.listener = listener;
-    return { remove: async () => { this.removed += 1; this.listener = null; } };
-  }
+  addListener = ((event: 'speech' | 'speechModel', listener: (value: never) => void): Promise<PluginListenerHandle> => {
+    if (event === 'speechModel') {
+      this.modelListener = listener as (event: SpeechModelProgress) => void;
+      return Promise.resolve({ remove: async () => { this.modelListener = null; } });
+    }
+    this.listener = listener as (event: NativeSpeechEvent) => void;
+    return Promise.resolve({ remove: async () => { this.removed += 1; this.listener = null; } });
+  }) as NativeSpeechPlugin['addListener'];
 
   emit(event: NativeSpeechEvent) {
     this.listener?.(event);
@@ -93,9 +112,21 @@ describe('native voice session', () => {
     expect(log).toEqual(['partial:early']);
   });
 
+  it('asks for the offline model when the phone has no speech service and no model yet', async () => {
+    const plugin = new FakeSpeech();
+    plugin.isAvailable = false;
+    plugin.model = 'missing';
+    const { log, options } = record();
+    startNativeVoice(plugin, options);
+    await settle();
+    expect(log).toEqual(['error:model-missing', 'end']);
+    expect(plugin.calls).toEqual([]);
+  });
+
   it('reports a device without a speech service', async () => {
     const plugin = new FakeSpeech();
     plugin.isAvailable = false;
+    plugin.model = 'unsupported';
     const { log, options } = record();
     startNativeVoice(plugin, options);
     await settle();
@@ -158,5 +189,26 @@ describe('native voice session', () => {
       expect(plugin.calls).toEqual([]);
       expect(log).toEqual(['end']);
     }
+  });
+});
+
+describe('offline speech model download', () => {
+  it('reports progress and stops listening once done', async () => {
+    const plugin = new FakeSpeech();
+    plugin.downloadSteps = [{ received: 10, total: 100 }, { received: 100, total: 100 }];
+    const seen: number[] = [];
+    await downloadNativeSpeechModel(plugin, progress => seen.push(progress.received));
+    expect(seen).toEqual([10, 100]);
+    expect(plugin.calls).toEqual(['download']);
+    await settle();
+    expect(plugin.modelListener).toBeNull();
+  });
+
+  it('passes a failed download on and still stops listening', async () => {
+    const plugin = new FakeSpeech();
+    plugin.downloadError = { code: 'download-failed' };
+    await expect(downloadNativeSpeechModel(plugin)).rejects.toEqual({ code: 'download-failed' });
+    await settle();
+    expect(plugin.modelListener).toBeNull();
   });
 });

@@ -10,6 +10,8 @@ android {
         versionCode 8
         versionName "0.5.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        // Where the offline speech model is downloaded from. Override with -PspeechModelBaseUrl=...
+        buildConfigField "String", "SPEECH_MODEL_BASE_URL", "\"${project.findProperty('speechModelBaseUrl') ?: 'https://github.com/michaelatamuk/digitalmate-web/releases/download/speech-model-zh-en-small-2023-02-16/'}\""
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
@@ -26,8 +28,27 @@ android {
             }
         }
     }
+    buildFeatures {
+        buildConfig = true
+    }
+    // Offline speech (sherpa-onnx) ships native code, about 37 MB per CPU type. Release builds carry
+    // only arm64 (phones), compressed in the APK; debug builds add x86_64 for the emulator. A 32-bit
+    // phone still installs the app; it just has no offline recognizer.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
     buildTypes {
+        debug {
+            ndk {
+                abiFilters 'arm64-v8a', 'x86_64'
+            }
+        }
         release {
+            ndk {
+                abiFilters 'arm64-v8a'
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
             if (System.getenv("ANDROID_KEYSTORE_PATH")) {
@@ -43,8 +64,48 @@ repositories {
     }
 }
 
+// sherpa-onnx (Apache-2.0) is not on Maven Central. The 55 MB AAR is fetched from its GitHub
+// release and checked against a pinned SHA-256 instead of being committed (*.aar is ignored).
+def sherpaOnnxVersion = '2.0.4'
+def sherpaOnnxSha256 = '1a0408dd0b315e20c2f7a340476c56e5581e923f44e0dc38e9f7750640905efc'
+def sherpaOnnxAar = file("libs/sherpa-onnx-${sherpaOnnxVersion}.aar")
+
+def sha256Of = { File target ->
+    def digest = java.security.MessageDigest.getInstance('SHA-256')
+    target.withInputStream { input ->
+        byte[] buffer = new byte[1 << 16]
+        int read
+        while ((read = input.read(buffer)) > 0) digest.update(buffer, 0, read)
+    }
+    digest.digest().encodeHex().toString()
+}
+
+tasks.register('fetchSherpaOnnx') {
+    description = 'Downloads the pinned sherpa-onnx AAR and verifies its SHA-256.'
+    outputs.file(sherpaOnnxAar)
+    doLast {
+        if (sherpaOnnxAar.exists() && sha256Of(sherpaOnnxAar) == sherpaOnnxSha256) return
+        sherpaOnnxAar.parentFile.mkdirs()
+        def partial = new File(sherpaOnnxAar.path + '.part')
+        def url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/v${sherpaOnnxVersion}/sherpa-onnx-${sherpaOnnxVersion}.aar"
+        logger.lifecycle("Downloading ${url}")
+        new URL(url).withInputStream { input -> partial.withOutputStream { it << input } }
+        def actual = sha256Of(partial)
+        if (actual != sherpaOnnxSha256) {
+            partial.delete()
+            throw new GradleException("sherpa-onnx AAR checksum mismatch: ${actual}")
+        }
+        sherpaOnnxAar.delete()
+        if (!partial.renameTo(sherpaOnnxAar)) throw new GradleException("Could not move ${partial} into place")
+    }
+}
+preBuild.dependsOn 'fetchSherpaOnnx'
+
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation files(sherpaOnnxAar)
+    // The sherpa-onnx API is Kotlin (built with 1.7); this app is Java, so it needs the runtime.
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:2.2.21"
     implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"

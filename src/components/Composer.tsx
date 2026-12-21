@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Attachment } from '../types';
 import { formatFileSize } from '../lib/attachments';
-import { isVoiceRecognitionSupported, startVoiceRecognition } from '../lib/voice';
+import { downloadSpeechModel, isVoiceRecognitionSupported, startVoiceRecognition } from '../lib/voice';
 import type { VoiceSession } from '../lib/voice';
 import { Icon } from './Icons';
 import { useI18n } from '../i18n/I18nContext';
@@ -41,6 +41,7 @@ export function Composer({
   const voiceRef = useRef<VoiceSession | null>(null);
   const voiceBase = useRef('');
   const [listening, setListening] = useState(false);
+  const downloadingModel = useRef(false);
   const [attachMenuOpen, setAttachMenuOpen] = useState(false);
   const { lang, tr } = useI18n();
   const canSend = (value.trim().length > 0 || attachments.length > 0) && !busy;
@@ -57,6 +58,42 @@ export function Composer({
     voiceRef.current?.stop();
     voiceRef.current = null;
     setListening(false);
+  };
+
+  // A phone without a speech service (e.g. Huawei without Google) can use an on-device model.
+  // It is about 50 MB, so the download only starts after the person agrees to it.
+  const offerSpeechModel = () => {
+    if (downloadingModel.current) return;
+    const agreed = window.confirm(
+      tr(
+        'This phone has no speech service. Download the offline speech model (about 50 MB, once)? Recognition then runs on the phone and your voice is not sent anywhere.',
+        '此手机没有语音识别服务。要下载离线语音模型吗（约 50 MB，仅需一次）？之后识别在手机上完成，语音不会上传。'
+      )
+    );
+    if (!agreed) return;
+    downloadingModel.current = true;
+    let shownQuarter = 0;
+    onNotice?.(tr('Downloading the speech model…', '正在下载语音模型…'));
+    downloadSpeechModel(({ received, total }) => {
+      const percent = total > 0 ? Math.floor((received * 100) / total) : 0;
+      const quarter = Math.floor(percent / 25);
+      if (quarter > shownQuarter && percent < 100) {
+        shownQuarter = quarter;
+        onNotice?.(tr(`Downloading the speech model… ${percent}%`, `正在下载语音模型… ${percent}%`));
+      }
+    })
+      .then(() => onNotice?.(tr('Offline speech is ready. Tap the mic to talk.', '离线语音已就绪，点击麦克风开始说话。')))
+      .catch(() =>
+        onNotice?.(
+          tr(
+            'The speech model could not be downloaded. Check the connection and try again.',
+            '语音模型下载失败，请检查网络后重试。'
+          )
+        )
+      )
+      .finally(() => {
+        downloadingModel.current = false;
+      });
   };
 
   const toggleVoice = () => {
@@ -86,6 +123,10 @@ export function Composer({
         if (error === 'aborted' || error === 'no-speech') return;
         if (error === 'not-allowed' || error === 'service-not-allowed') {
           onNotice?.(tr('Voice input needs microphone access. Allow it in the app settings.', '语音输入需要麦克风权限，请在应用设置中允许。'));
+        } else if (error === 'model-missing') {
+          offerSpeechModel();
+        } else if (error === 'offline-failed') {
+          onNotice?.(tr('Offline speech failed on this phone. Use the keyboard.', '此手机上的离线语音出错，请使用键盘。'));
         } else if (error === 'unavailable') {
           onNotice?.(tr('This device has no speech recognition service. Use the keyboard.', '此设备没有语音识别服务，请使用键盘。'));
         } else if (error === 'language-not-supported') {

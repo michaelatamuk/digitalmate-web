@@ -11,12 +11,31 @@ export interface NativeSpeechEvent {
   error?: string;
 }
 
+/** Progress of the one-time offline model download. */
+export interface SpeechModelProgress {
+  received: number;
+  total: number;
+}
+
+/**
+ * `model` is the offline (sherpa-onnx) model: used only when the phone has no speech service.
+ * "unsupported" means this build has no offline engine for the phone (for example 32-bit).
+ */
+export interface NativeSpeechAvailability {
+  available: boolean;
+  engine?: 'system' | 'offline' | 'none';
+  model?: 'installed' | 'missing' | 'unsupported';
+  modelBytes?: number;
+}
+
 export interface NativeSpeechPlugin {
-  available: () => Promise<{ available: boolean }>;
+  available: () => Promise<NativeSpeechAvailability>;
   start: (options: { lang: string }) => Promise<{ session: number }>;
   stop: () => Promise<void>;
   cancel: () => Promise<void>;
-  addListener: (event: 'speech', listener: (event: NativeSpeechEvent) => void) => Promise<PluginListenerHandle>;
+  downloadModel: () => Promise<void>;
+  addListener: ((event: 'speech', listener: (event: NativeSpeechEvent) => void) => Promise<PluginListenerHandle>) &
+    ((event: 'speechModel', listener: (event: SpeechModelProgress) => void) => Promise<PluginListenerHandle>);
 }
 
 export interface NativeVoiceOptions {
@@ -82,8 +101,9 @@ export function startNativeVoice(plugin: NativeSpeechPlugin, options: NativeVoic
         else handleEvent(event);
       });
       if (intent() !== 'run') return finish();
-      const { available } = await plugin.available();
-      if (!available) return fail('unavailable');
+      const status = await plugin.available();
+      // No speech service and no offline model yet: the page offers the one-time download.
+      if (!status.available) return fail(status.model === 'missing' ? 'model-missing' : 'unavailable');
       if (intent() !== 'run') return finish();
       const started = await plugin.start({ lang: options.lang });
       session = started.session;
@@ -115,4 +135,20 @@ export function startNativeVoice(plugin: NativeSpeechPlugin, options: NativeVoic
       }
     }
   };
+}
+
+/**
+ * Downloads the offline model once (about 50 MB), reporting progress. The plugin checks every
+ * file's SHA-256 and rejects with code "download-failed" if anything does not match.
+ */
+export async function downloadNativeSpeechModel(
+  plugin: NativeSpeechPlugin,
+  onProgress?: (progress: SpeechModelProgress) => void
+): Promise<void> {
+  const handle = await plugin.addListener('speechModel', progress => onProgress?.(progress));
+  try {
+    await plugin.downloadModel();
+  } finally {
+    void handle.remove();
+  }
 }

@@ -17,12 +17,17 @@ import com.getcapacitor.annotation.PermissionCallback;
 import java.util.ArrayList;
 
 /**
- * Speech-to-text through Android's own SpeechRecognizer, because the WebView has no
- * Web Speech recognition. Every event carries the session number returned by start(),
- * so the web layer can drop late events from an earlier session.
+ * Speech-to-text for the Android app, because the WebView has no Web Speech recognition.
  *
- * Events ("speech"): {session, type: "result", text, final} | {session, type: "error", error}
- * | {session, type: "end"}. Error codes reuse the Web Speech names where one exists.
+ * It prefers the phone's own speech service (SpeechRecognizer). A phone without one (for example
+ * a Huawei phone without Google services) uses the on-device sherpa-onnx engine instead, once
+ * its model has been downloaded with downloadModel().
+ *
+ * Every event carries the session number returned by start(), so the web layer can drop late
+ * events from an earlier session. Events ("speech"): {session, type: "result", text, final} |
+ * {session, type: "error", error} | {session, type: "end"}. Model download progress
+ * ("speechModel"): {received, total}. Error codes reuse the Web Speech names where one exists;
+ * "model-missing" means the offline model must be downloaded first.
  */
 @CapacitorPlugin(
     name = "NativeSpeech",
@@ -30,14 +35,23 @@ import java.util.ArrayList;
 )
 public class NativeSpeechPlugin extends Plugin {
     private static final String EVENT = "speech";
+    private static final String MODEL_EVENT = "speechModel";
 
+    // Touched on the main thread only.
     private SpeechRecognizer recognizer;
+    private OfflineSpeech offline;
     private int session = 0;
+    private boolean downloading = false;
 
     @PluginMethod
     public void available(PluginCall call) {
+        boolean system = SpeechRecognizer.isRecognitionAvailable(getContext());
+        String model = modelState();
         JSObject result = new JSObject();
-        result.put("available", SpeechRecognizer.isRecognitionAvailable(getContext()));
+        result.put("available", system || "installed".equals(model));
+        result.put("engine", system ? "system" : "installed".equals(model) ? "offline" : "none");
+        result.put("model", model);
+        result.put("modelBytes", SpeechModel.totalBytes());
         call.resolve(result);
     }
 
@@ -63,6 +77,7 @@ public class NativeSpeechPlugin extends Plugin {
     public void stop(PluginCall call) {
         getActivity().runOnUiThread(() -> {
             if (recognizer != null) recognizer.stopListening();
+            if (offline != null) offline.stop();
             call.resolve();
         });
     }
@@ -75,6 +90,44 @@ public class NativeSpeechPlugin extends Plugin {
         });
     }
 
+    /** Downloads and verifies the offline model (about 50 MB), reporting progress as it goes. */
+    @PluginMethod
+    public void downloadModel(PluginCall call) {
+        if (!OfflineSpeech.supported()) {
+            call.reject("Offline speech is not available on this device", "unsupported");
+            return;
+        }
+        synchronized (this) {
+            if (downloading) {
+                call.reject("The speech model is already downloading", "busy");
+                return;
+            }
+            downloading = true;
+        }
+        new Thread(() -> {
+            long[] lastSent = { -1 };
+            try {
+                SpeechModel.download(getContext(), BuildConfig.SPEECH_MODEL_BASE_URL, (received, total) -> {
+                    // About one event per megabyte is plenty for a progress line.
+                    if (received == total || received - lastSent[0] >= 1 << 20) {
+                        lastSent[0] = received;
+                        JSObject progress = new JSObject();
+                        progress.put("received", received);
+                        progress.put("total", total);
+                        notifyListeners(MODEL_EVENT, progress);
+                    }
+                });
+                call.resolve();
+            } catch (Exception error) {
+                call.reject("The speech model could not be downloaded: " + error.getMessage(), "download-failed");
+            } finally {
+                synchronized (this) {
+                    downloading = false;
+                }
+            }
+        }, "speech-model-download").start();
+    }
+
     @Override
     protected void handleOnPause() {
         // An app in the background may not keep the microphone open.
@@ -85,41 +138,110 @@ public class NativeSpeechPlugin extends Plugin {
     @Override
     protected void handleOnDestroy() {
         endSession(false);
+        OfflineSpeech.releaseShared();
         super.handleOnDestroy();
+    }
+
+    private String modelState() {
+        if (!OfflineSpeech.supported()) return "unsupported";
+        if (SpeechModel.isInstalled(getContext()) || SpeechModel.importDebugCopy(getContext())) return "installed";
+        return "missing";
     }
 
     private void begin(PluginCall call) {
         String lang = call.getString("lang", "en-US");
         getActivity().runOnUiThread(() -> {
-            if (!SpeechRecognizer.isRecognitionAvailable(getContext())) {
-                call.reject("No speech recognition service on this device", "unavailable");
+            if (SpeechRecognizer.isRecognitionAvailable(getContext())) {
+                beginSystem(call, lang);
                 return;
             }
-            endSession(true);
-            final int id = ++session;
-            recognizer = SpeechRecognizer.createSpeechRecognizer(getContext());
-            recognizer.setRecognitionListener(new Listener(id));
-            Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
-            intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-            intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang);
-            intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
-            intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
-            intent.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, getContext().getPackageName());
-            JSObject result = new JSObject();
-            result.put("session", id);
-            call.resolve(result);
-            recognizer.startListening(intent);
+            String model = modelState();
+            if ("installed".equals(model)) {
+                beginOffline(call);
+            } else if ("missing".equals(model)) {
+                call.reject("The offline speech model has not been downloaded", "model-missing");
+            } else {
+                call.reject("No speech recognition on this device", "unavailable");
+            }
         });
     }
 
-    /** Tears down the current recognizer; with notify, tells the page that the session ended. */
+    private void beginSystem(PluginCall call, String lang) {
+        endSession(true);
+        final int id = ++session;
+        recognizer = SpeechRecognizer.createSpeechRecognizer(getContext());
+        recognizer.setRecognitionListener(new SystemListener(id));
+        Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang);
+        intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
+        intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
+        intent.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, getContext().getPackageName());
+        resolveSession(call, id, "system");
+        recognizer.startListening(intent);
+    }
+
+    /** The bilingual model hears Chinese and English alike, so the language is not passed on. */
+    private void beginOffline(PluginCall call) {
+        endSession(true);
+        final int id = ++session;
+        offline = new OfflineSpeech();
+        resolveSession(call, id, "offline");
+        offline.start(getContext(), new OfflineSpeech.Listener() {
+            @Override
+            public void onText(String text, boolean isFinal) {
+                getActivity().runOnUiThread(() -> {
+                    if (id != session) return;
+                    JSObject extra = new JSObject();
+                    extra.put("text", text);
+                    extra.put("final", isFinal);
+                    emit(id, "result", extra);
+                });
+            }
+
+            @Override
+            public void onError(String code) {
+                getActivity().runOnUiThread(() -> {
+                    if (id != session) return;
+                    JSObject extra = new JSObject();
+                    extra.put("error", code);
+                    emit(id, "error", extra);
+                });
+            }
+
+            @Override
+            public void onEnd() {
+                getActivity().runOnUiThread(() -> {
+                    if (id != session) return;
+                    offline = null;
+                    session++;
+                    emit(id, "end", null);
+                });
+            }
+        });
+    }
+
+    private void resolveSession(PluginCall call, int id, String engine) {
+        JSObject result = new JSObject();
+        result.put("session", id);
+        result.put("engine", engine);
+        call.resolve(result);
+    }
+
+    /** Tears down whichever engine is running; with notify, tells the page the session ended. */
     private void endSession(boolean notify) {
-        if (recognizer == null) return;
+        if (recognizer == null && offline == null) return;
         int ended = session;
         session++;
-        recognizer.cancel();
-        recognizer.destroy();
-        recognizer = null;
+        if (recognizer != null) {
+            recognizer.cancel();
+            recognizer.destroy();
+            recognizer = null;
+        }
+        if (offline != null) {
+            offline.cancel();
+            offline = null;
+        }
         if (notify) emit(ended, "end", null);
     }
 
@@ -161,11 +283,11 @@ public class NativeSpeechPlugin extends Plugin {
         }
     }
 
-    private class Listener implements RecognitionListener {
+    private class SystemListener implements RecognitionListener {
         private final int id;
         private boolean done = false;
 
-        Listener(int id) {
+        SystemListener(int id) {
             this.id = id;
         }
 

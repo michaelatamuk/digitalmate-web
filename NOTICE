@@ -23,5 +23,18 @@ under public/covers/*.svg and the project icon are original artwork.
 Real RSS/Atom article images are loaded from the publisher's feed at runtime
 and remain subject to the publisher's terms.
 
+The Android app's offline speech recognition uses sherpa-onnx
+(https://github.com/k2-fsa/sherpa-onnx), Copyright the k2-fsa authors,
+licensed under the Apache License, Version 2.0. Its Android library bundles
+ONNX Runtime (https://github.com/microsoft/onnxruntime), Copyright Microsoft
+Corporation, licensed under the MIT License. The library is downloaded at build
+time and is not stored in this repository.
+
+The offline speech model (sherpa-onnx-streaming-zipformer-small-bilingual-
+zh-en-2023-02-16, published by the k2-fsa project) is not stored in this
+repository and is not bundled in the app; the app downloads it on request.
+Its licence has not yet been confirmed by its authors. Do not publish the
+model files or a build that downloads them until it has been confirmed.
+
 This project is not affiliated with or endorsed by the DigitalMate
 maintainers, openJiuwen, or Huawei.
